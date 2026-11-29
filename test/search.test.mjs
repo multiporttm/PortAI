@@ -179,3 +179,10 @@ test('brand names typed without punctuation are understood', async () => {
   assert.equal(brandHint('Cape vs ATT'), 'Note: in the user\'s message, "ATT" means AT&T.');
   assert.equal(brandHint('Is chatgpt good?'), '');
 });
+
+test('short follow-ups use the conversation, not a bare name search', async () => {
+  const { lookupQuery } = await import('../lib/portai-core.mjs');
+  const convo = [{ role: 'user', content: 'how much did verizon get fined for privacy violations' }, { role: 'assistant', content: 'About $47 million in 2024.' }, { role: 'user', content: 'tmobile' }];
+  assert.equal(lookupQuery(convo), null, 'left to the router, which reads the conversation');
+  assert.equal(lookupQuery([{ role: 'user', content: 'Cape and ATT' }]), 'Cape and AT&T', 'first messages still look up names');
+});
