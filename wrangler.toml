@@ -24,12 +24,12 @@ database_id = "09b2911a-bcea-4995-aaa9-4f28d00b18a9"
 [vars]
 # FREE + PRIVATE: open models hosted by Cloudflare Workers AI on the free plan,
 # with zero data retention. No API key needed. The first model is the default.
-PORTAI_MODELS = "@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/ibm-granite/granite-4.0-h-micro,@cf/daily-co/phonellm-mini-alpha-2,@cf/qwen/qwen2.5-coder-32b-instruct,@cf/openai/gpt-oss-120b"
+PORTAI_MODELS = "@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/ibm-granite/granite-4.0-h-micro,@cf/daily-co/phonellm-mini-alpha-2,@cf/mistralai/mistral-small-3.1-24b-instruct,@cf/qwen/qwen2.5-coder-32b-instruct,@cf/openai/gpt-oss-120b"
 # Same order as PORTAI_MODELS: alias shown in the menu, real model name shown under it,
 # and each model's per-person limit as "messages per minute/messages per day".
-PORTAI_MODEL_LABELS = "Regular,Lite,Mini,Mini+,Coder,Pro"
-PORTAI_MODEL_BASES = "Gemma 4 26B,GLM-4.7 Flash,IBM Granite 4.0 Micro,PhoneLLM Mini (Nemotron Nano),Qwen 2.5 Coder 32B,gpt-oss-120b"
-PORTAI_MODEL_LIMITS = "60/500,60/500,60/500,60/500,15/100,20/150"
+PORTAI_MODEL_LABELS = "Regular,Lite,Mini,Mini+,Balanced,Coder,Pro"
+PORTAI_MODEL_BASES = "Gemma 4 26B,GLM-4.7 Flash,IBM Granite 4.0 Micro,PhoneLLM Mini (Nemotron Nano),Mistral Small 3.1 24B,Qwen 2.5 Coder 32B,gpt-oss-120b"
+PORTAI_MODEL_LIMITS = "60/500,60/500,60/500,60/500,40/300,15/100,20/150"
 # If a model hasn't started answering after 5 s (busy/queued at Cloudflare), a backup
 # model is started too and whichever answers first is used. First match that isn't the
 # chosen model is the backup.
