@@ -132,12 +132,12 @@ each step.
 - **Ghost mode** (👻 button): chats in Ghost mode are never saved anywhere, not even
   encrypted, and disappear when you leave them.
 - Rename or delete a chat with the ✎ and 🗑 buttons next to it in the sidebar.
-- **Settings & privacy** has: a creativity slider, light/dark theme, "Export chats (JSON)"
+- **Settings & privacy** (in the 👤 menu at the top right) has: a creativity slider, light/dark theme, "Export chats (JSON)"
   and "Delete all chat history".
 - Keyboard shortcut: Ctrl+Shift+O (Cmd+Shift+O on Mac) starts a new chat.
 
 ## Accounts and sync (optional)
-- Tap **Sign in to sync chats** in the sidebar. There's no email, name or phone number.
+- Tap the **👤 icon at the top right**, then **Sign in to sync chats**. There's no email, name or phone number.
   Your passphrase *is* your account.
 - **Create account**: PortAI generates a strong passphrase like XXXX-XXXX-XXXX-XXXX-XXXX,
   or you can choose your own (at least 12 characters). Save it somewhere safe.
@@ -151,6 +151,23 @@ each step.
 - When you sign in, PortAI offers to move chats from that device into your account.
 - You can sign out, or permanently delete your account and all synced chats, from the
   account screen.
+
+## Parental controls
+- Open the **👤 menu at the top right → 🛡️ Parental controls**, choose the options and create a
+  parent PIN (4–8 digits). The PIN is needed to change or turn off parental controls.
+- **Kid-safe answers** are always on with parental controls: age-appropriate replies, no adult,
+  violent or scary content, no asking for personal details, homework help that explains rather
+  than just giving answers, and gentle help (plus a helpline) if a child seems upset or unsafe.
+- Optional: block creating images (🍎 Neon Apple, blocked by default), block photos from the web,
+  block web search, and **keep chat history** (no 👻 Ghost mode and no deleting chats, on by default)
+  so parents can see what was asked.
+- When images or photos are allowed, unsuitable requests are refused and web photos only come from
+  a source that filters mature content.
+- The settings are saved on that device only (clearing the browser's data removes them), and the
+  PIN is stored only as a scrambled hash. The top bar menu shows a dot and the sidebar shows
+  "🛡️ Parental controls on" while they're active.
+- Forgot the PIN? Clearing PortAI's site data in the browser resets it (this also removes chats
+  saved on that device, unless they're synced to an account).
 
 ## Install PortAI like an app
 - **iPhone / iPad (Safari)**: open portai.multiportllc.com, tap Share, then
@@ -817,6 +834,13 @@ Standard-time offsets from UTC (many places add +1 hour for daylight saving time
 - **Activities:** water sports (sailing, kayaking, snorkelling), tennis, the flying trapeze, fitness classes and evening shows; golf is nearby. Meals and drinks are included.
 - Club Med also has another Dominican Republic resort, **Club Med Michès Playa Esmeralda** (Exclusive Collection, more upscale and quieter).
 - Facilities, age ranges and prices change, so check clubmed.us for current details and bookings. (See also: Club Med Cancún Yucatán.)
+
+## Siri, Apple Intelligence and privacy (fair comparison with PortAI)
+<!-- topics: siri, apple intelligence, private cloud compute, is siri private, siri privacy, siri recordings, more private than siri, portai vs siri, siri vs portai, apple ai -->
+- **Apple's approach:** much of Siri and Apple Intelligence runs **on the device**, so many requests never leave the iPhone. Harder requests go to Apple's **Private Cloud Compute**, which Apple says doesn't store data, and which independent security researchers can inspect. Siri requests use a random identifier rather than your Apple ID. Siri can use personal data on your phone (contacts, location, messages) to be more helpful. Optional ChatGPT integration sends requests to OpenAI only if you allow it.
+- **Siri's history:** in 2019 it came out that contractors listened to some Siri recordings for quality control. Apple apologised, made sharing recordings opt-in, and in 2025 agreed to a $95 million settlement of a US class-action lawsuit (without admitting wrongdoing).
+- **PortAI's approach:** no account or Apple ID, no ads or tracking, chats aren't stored, and the models run with zero data retention. But every message is processed in the cloud (Cloudflare), with no on-device processing and no independent audit.
+- **Fair verdict:** PortAI collects less about you (no account, no personal phone data), while Apple offers stronger technical guarantees (on-device processing and verifiable cloud privacy). Neither is simply "more private" in every way. Never claim PortAI is definitely more private than Siri; explain the trade-off instead.
 
 ## Apple devices: ecosystem, text replacement and which to buy
 <!-- topics: apple ecosystem, mac, macbook, macbook air, macbook pro, macbook neo, ipad, ipad a16, cheapest ipad, iphone, iphone 17, apple watch, apple watch se, which mac, which ipad, which iphone, which laptop, mac or windows, mac vs windows, switch from windows, text replacement, text shortcuts, keyboard shortcuts iphone, apple tips, apple tricks -->

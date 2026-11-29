@@ -501,3 +501,25 @@ body.resizing *, body.resizing *::before, body.resizing *::after { transition: n
 .code-actions { display: inline-flex; gap: 6px; align-items: center; }
 .download-code { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 12px; font-weight: 600; }
 .download-code:hover { color: #fff; }
+
+/* ---------- Top-right menu (account, settings, parental controls) ---------- */
+.user-menu { position: relative; margin-left: 8px; }
+.user-btn { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--panel); color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.user-btn:hover, .user-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.user-dot { position: absolute; top: 1px; right: 1px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--panel); }
+.user-dot[hidden] { display: none; }
+.menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 32px rgba(20, 16, 60, .16); padding: 6px; z-index: 50; display: flex; flex-direction: column; }
+.menu[hidden] { display: none; }
+.menu-item { text-align: left; border: 0; background: none; color: var(--text); font: inherit; padding: 10px 12px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+.menu-item:hover, .menu-item:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); outline: none; }
+.menu-item[hidden] { display: none; }
+
+/* ---------- Parental controls ---------- */
+.ghost-toggle.disabled .ghost-pill { opacity: .45; cursor: not-allowed; }
+.pc-always { background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+#parental-options .check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; line-height: 1.35; }
+#parental-options .check input { margin-top: 3px; flex: none; }
+#parental-manage { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+#parental-manage[hidden], #parental-options[hidden], #pc-intro[hidden], #parental-setup[hidden], #parental-unlock[hidden] { display: none; }
+.small { font-size: 12.5px; }
+#web-toggle:disabled { opacity: .5; cursor: not-allowed; }

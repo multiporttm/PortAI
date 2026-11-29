@@ -101,6 +101,7 @@ async function enterApp() {
     state.chats = [];
   }
   updateAccountUi();
+  applyParental();
   $('#vault').hidden = true;
   $('#app').hidden = false;
   renderChatList();
@@ -147,6 +148,14 @@ async function loadConfig() {
 function syncWebToggle() {
   const btn = $('#web-toggle');
   btn.hidden = !state.searchAvailable;
+  if (parentalBlocks('search')) {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.disabled = true;
+    btn.textContent = '🌐 Web search';
+    btn.title = 'Web search is turned off by parental controls.';
+    return;
+  }
+  btn.disabled = false;
   const on = state.settings.webSearch !== 'off';
   btn.setAttribute('aria-pressed', String(on));
   btn.textContent = '🌐 Web search';
@@ -155,6 +164,7 @@ function syncWebToggle() {
     : 'Web search: Off. PortAI only uses what its models know. Tap to turn on.';
 }
 $('#web-toggle').addEventListener('click', () => {
+  if (parentalBlocks('search')) return;
   state.settings.webSearch = state.settings.webSearch === 'off' ? 'auto' : 'off';
   saveSettings();
   syncWebToggle();
@@ -316,6 +326,7 @@ function stripGhost(chat) {
 }
 
 async function deleteChat(id) {
+  if (parentalBlocks('delete')) { toast('Deleting chats is turned off by parental controls.'); return; }
   if (!confirm('Delete this conversation?')) return;
   try { await state.store.deleteChat(id); } catch (e) { toast(`Couldn't delete: ${e.message}`); return; }
   state.unsynced.delete(id);
@@ -749,7 +760,8 @@ async function send(text, attachments = []) {
       body: JSON.stringify({
         model: chat.model,
         temperature: state.settings.temperature,
-        search: state.searchAvailable && state.settings.webSearch !== 'off' ? 'auto' : false,
+        search: state.searchAvailable && state.settings.webSearch !== 'off' && !parentalBlocks('search') ? 'auto' : false,
+        kids: parentalOn() ? { images: !parentalBlocks('images'), photos: !parentalBlocks('photos') } : undefined,
         messages: chat.messages.filter((m) => !m.error).map((m, i, all) => {
           // New images are sent full size. Images from recent messages are re-sent as small copies,
           // so PortAI still remembers them ("compare it with the first one"); older ones are just mentioned.
@@ -942,7 +954,8 @@ function updateGhostBanner() {
   $('#ghost-banner').hidden = !$('#ghost-toggle').checked;
   document.body.classList.toggle('ghost', $('#ghost-toggle').checked);
 }
-$('#ghost-toggle').addEventListener('change', () => {
+$('#ghost-toggle').addEventListener('change', (e) => {
+  if (parentalBlocks('delete') && e.target.checked) { e.target.checked = false; toast('Ghost mode is turned off by parental controls.'); return; }
   updateGhostBanner();
   newChat();
 });
@@ -998,6 +1011,7 @@ $('#theme-select').addEventListener('change', (e) => {
 });
 $('#lock-now').addEventListener('click', lockApp);
 $('#erase-data').addEventListener('click', async () => {
+  if (parentalBlocks('delete')) { toast('Deleting chat history is turned off by parental controls.'); return; }
   if (!state.session) return eraseEverything();
   if (!confirm('Delete ALL your chats from your account on every device? This cannot be undone.')) return;
   for (const chat of [...state.chats]) {
@@ -1031,6 +1045,144 @@ function resetIdle() {
 ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, resetIdle, { passive: true }));
 
 // ---------------------------------------------------------------------------
+// Top-right menu: account, settings, parental controls
+// ---------------------------------------------------------------------------
+
+function closeUserMenu(focus) {
+  $('#user-dropdown').hidden = true;
+  $('#user-button').setAttribute('aria-expanded', 'false');
+  if (focus) $('#user-button').focus();
+}
+$('#user-button').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = $('#user-dropdown').hidden;
+  $('#user-dropdown').hidden = !open;
+  $('#user-button').setAttribute('aria-expanded', String(open));
+  if (open) $('#user-dropdown .menu-item:not([hidden])')?.focus();
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.user-menu')) closeUserMenu(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#user-dropdown').hidden) closeUserMenu(true); });
+$('#user-dropdown').addEventListener('click', (e) => { if (e.target.closest('.menu-item')) closeUserMenu(); });
+
+// ---------------------------------------------------------------------------
+// Parental controls (saved on this device; a parent PIN protects changes)
+// ---------------------------------------------------------------------------
+
+const PC_KEY = 'portai.parental';
+function loadParental() { try { return JSON.parse(localStorage.getItem(PC_KEY) || 'null'); } catch { return null; } }
+function saveParental() {
+  try { state.parental ? localStorage.setItem(PC_KEY, JSON.stringify(state.parental)) : localStorage.removeItem(PC_KEY); } catch { /* private mode */ }
+}
+state.parental = loadParental();
+function parentalOn() { return !!state.parental?.enabled; }
+/** What parental controls block: 'images', 'photos', 'search', 'delete' (Ghost mode and deleting chats). */
+function parentalBlocks(what) {
+  if (!parentalOn()) return false;
+  const p = state.parental;
+  return what === 'images' ? p.blockImages : what === 'photos' ? p.blockPhotos : what === 'search' ? p.blockSearch : what === 'delete' ? p.keepHistory : false;
+}
+
+async function hashPin(pin, saltB64) {
+  const salt = Uint8Array.from(atob(saltB64), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256' }, key, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+async function checkPin(pin) { return !!state.parental && (await hashPin(pin, state.parental.salt)) === state.parental.hash; }
+const validPin = (pin) => /^\d{4,8}$/.test(pin);
+
+function applyParental() {
+  const keep = parentalBlocks('delete');
+  if (keep && $('#ghost-toggle').checked) { $('#ghost-toggle').checked = false; updateGhostBanner(); }
+  $('#ghost-toggle').disabled = keep;
+  $('.ghost-toggle').classList.toggle('disabled', keep);
+  $('.ghost-toggle').title = keep ? 'Ghost mode is turned off by parental controls' : 'Ghost mode: this chat is never saved, not even encrypted';
+  document.body.classList.toggle('parental', parentalOn());
+  syncWebToggle();
+  updateAccountUi();
+}
+
+function readParentalOptions() {
+  return {
+    blockImages: $('#pc-block-images').checked,
+    blockPhotos: $('#pc-block-photos').checked,
+    blockSearch: $('#pc-block-search').checked,
+    keepHistory: $('#pc-keep-history').checked,
+  };
+}
+function showParentalOptions(p) {
+  $('#pc-block-images').checked = p ? !!p.blockImages : true;
+  $('#pc-block-photos').checked = p ? !!p.blockPhotos : false;
+  $('#pc-block-search').checked = p ? !!p.blockSearch : false;
+  $('#pc-keep-history').checked = p ? !!p.keepHistory : true;
+}
+
+function openParental() {
+  const on = parentalOn();
+  $('#parental-setup').hidden = on;
+  $('#pc-intro').hidden = on;
+  $('#parental-unlock').hidden = !on;
+  $('#parental-options').hidden = on; // shown during setup; after unlocking when on
+  $('#parental-manage').hidden = true;
+  ['#pc-pin', '#pc-pin2', '#pc-unlock-pin'].forEach((id) => { $(id).value = ''; });
+  $('#pc-setup-error').textContent = '';
+  $('#pc-unlock-error').textContent = '';
+  showParentalOptions(state.parental);
+  $('#parental').showModal();
+  (on ? $('#pc-unlock-pin') : $('#pc-pin')).focus();
+}
+$('#open-parental').addEventListener('click', () => { closeSidebar(); openParental(); });
+$('#parental-close').addEventListener('click', () => $('#parental').close());
+
+$('#parental-setup').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pin = $('#pc-pin').value.trim();
+  if (!validPin(pin)) { $('#pc-setup-error').textContent = 'Use 4 to 8 digits.'; return; }
+  if (pin !== $('#pc-pin2').value.trim()) { $('#pc-setup-error').textContent = "The PINs don't match."; return; }
+  const salt = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+  state.parental = { enabled: true, salt, hash: await hashPin(pin, salt), ...readParentalOptions() };
+  saveParental();
+  applyParental();
+  $('#parental').close();
+  toast('🛡️ Parental controls are on.');
+});
+
+$('#parental-unlock').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!(await checkPin($('#pc-unlock-pin').value.trim()))) { $('#pc-unlock-error').textContent = 'Wrong PIN.'; return; }
+  $('#parental-unlock').hidden = true;
+  $('#parental-options').hidden = false;
+  $('#parental-manage').hidden = false;
+});
+
+// After unlocking, changes save straight away.
+['#pc-block-images', '#pc-block-photos', '#pc-block-search', '#pc-keep-history'].forEach((id) => $(id).addEventListener('change', () => {
+  if (!parentalOn() || $('#parental-manage').hidden) return; // during setup they're saved when turning on
+  Object.assign(state.parental, readParentalOptions());
+  saveParental();
+  applyParental();
+}));
+
+$('#pc-change-pin').addEventListener('click', async () => {
+  const pin = (prompt('New parent PIN (4–8 digits):') || '').trim();
+  if (!pin) return;
+  if (!validPin(pin)) { toast('Use 4 to 8 digits.'); return; }
+  if ((prompt('Repeat the new PIN:') || '').trim() !== pin) { toast("The PINs don't match."); return; }
+  state.parental.salt = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+  state.parental.hash = await hashPin(pin, state.parental.salt);
+  saveParental();
+  toast('PIN changed.');
+});
+$('#pc-turn-off').addEventListener('click', () => {
+  if (!confirm('Turn off parental controls on this device?')) return;
+  state.parental = null;
+  saveParental();
+  applyParental();
+  $('#parental').close();
+  toast('Parental controls are off.');
+});
+
+// ---------------------------------------------------------------------------
 // Accounts (zero-knowledge, end-to-end encrypted sync)
 // ---------------------------------------------------------------------------
 
@@ -1053,9 +1205,10 @@ function updateAccountUi() {
   const btn = $('#open-account');
   btn.hidden = !state.accounts;
   btn.textContent = state.session ? '☁️ Account · synced' : '👤 Sign in to sync chats';
+  $('.user-dot').hidden = !state.session && !parentalOn();
   $('#account-signed-in').hidden = !state.session;
   $('#account-signed-out').hidden = !!state.session;
-  $('.privacy-badge').textContent = state.session ? '🔒 End-to-end encrypted sync' : '🔒 Private · No ads · No tracking';
+  $('.privacy-badge').textContent = parentalOn() ? '🛡️ Parental controls on' : state.session ? '🔒 End-to-end encrypted sync' : '🔒 Private · No ads · No tracking';
   updateSyncStatus();
 }
 
@@ -1185,6 +1338,7 @@ $('#sign-out').addEventListener('click', async () => {
 });
 
 $('#delete-account').addEventListener('click', async (e) => {
+  if (parentalBlocks('delete')) { toast('Deleting the account is turned off by parental controls.'); return; }
   if (!confirm('Permanently delete your account and ALL synced chats? This cannot be undone.')) return;
   busy(e.currentTarget, 'Deleting…');
   try {

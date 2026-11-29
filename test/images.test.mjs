@@ -158,3 +158,23 @@ test('HTML files: Coder writes them, other models say "switch to Coder"', async 
   assert.match(text, /switch to Coder/);
   assert.ok(!env.AI.calls.some((c) => c.input.stream), 'no model call');
 });
+
+test('parental controls: kid-safe rules and blocked features', async () => {
+  const send = async (body) => {
+    const AI = fakeAI();
+    const env = { AI, PORTAI_MODELS: '@cf/google/gemma-4-26b-a4b-it', PORTAI_HEDGE_MS: '0' };
+    const req = new Request('https://x/api/chat', { method: 'POST', body: JSON.stringify(body) });
+    const text = await (await onRequestPost({ request: req, env, waitUntil: () => {} })).text();
+    return { AI, text };
+  };
+  const kids = { images: false, photos: true };
+  let r = await send({ kids, messages: [{ role: 'user', content: 'Draw a dragon' }] });
+  assert.match(r.text, /turned off by parental controls/);
+  assert.ok(!r.AI.calls.some((c) => /flux/.test(c.model)));
+  r = await send({ kids: { images: true, photos: true }, messages: [{ role: 'user', content: 'Draw a bloody zombie with a gun' }] });
+  assert.match(r.text, /can't draw that here/);
+  r = await send({ kids, messages: [{ role: 'user', content: 'Help me with fractions' }] });
+  assert.match(r.AI.calls.find((c) => c.input.stream).input.messages[0].content, /kid-safe mode/);
+  r = await send({ messages: [{ role: 'user', content: 'Help me with fractions' }] });
+  assert.doesNotMatch(r.AI.calls.find((c) => c.input.stream).input.messages[0].content, /kid-safe mode/);
+});
