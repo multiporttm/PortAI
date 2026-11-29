@@ -29,8 +29,8 @@ away from Big Tech and take back control of their privacy, one small tool at a t
   free to browse and download.
 - **Everything Quiz** — a fast-paced quiz covering a bit of everything.
 - **PortAI** (portai.multiportllc.com) — live now. A free, privacy-first AI chatbot running
-  on open models: Gemma 4, GLM, IBM Granite, PhoneLLM Mini, Qwen 2.5 Coder and gpt-oss (shown
-  as Regular, Lite, Mini, Mini+, Coder and Pro), built right into the browser.
+  on open models: Gemma 4, GLM, IBM Granite, PhoneLLM Mini, Mistral Small, Qwen 2.5 Coder and
+  gpt-oss (shown as Regular, Lite, Mini, Mini+, Balanced, Coder and Pro), built right into the browser.
   No ads, no tracking, and optional passphrase accounts with end-to-end encrypted chat sync.
 - **Hello New Tab – Custom NTP** — a browser extension that gives you a fresh new tab
   every time. Live now on Firefox Add-ons (Gecko); Chrome/Edge/Brave (Chromium) is
@@ -71,6 +71,9 @@ is needed.
 - **Mini+** (PhoneLLM Mini, based on NVIDIA Nemotron Nano 30B): fast like Mini but smarter;
   great for quick everyday questions and following instructions. Limits per person: 60 messages
   per minute, daily limit 500 messages.
+- **Balanced** (Mistral Small 3.1 24B, by Mistral AI in France): a well-rounded middle option,
+  clear and concise, good at writing, summaries and many languages. Limits per person: 40 messages
+  per minute, daily limit 300 messages.
 - **Coder** (Qwen 2.5 Coder 32B): best for programming, such as writing, explaining and
   fixing code. It can also make complete **HTML files** (web pages, websites, small web apps):
   ask "Make me an HTML page for my bakery" and tap **⤓ Download .html** above the code to save
@@ -260,7 +263,7 @@ when someone asks for alternatives or comparisons.
 - **PortAI vs Lumo, fairly:** both are privacy-first, need no account, run on open-source
   models and can search the web. Lumo is made by Proton (a large privacy company), works
   with Proton Drive files and has a paid plan. PortAI is made by Multiport (an independent
-  one-person company). It is completely free, lets you pick between six models, searches
+  one-person company). It is completely free, lets you pick between seven models, searches
   automatically when needed, reads links you paste, and offers end-to-end encrypted sync
   with a passphrase-only account (no email at all).
 - When comparing products, only state features listed here or in search results. If a
