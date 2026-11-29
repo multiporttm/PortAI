@@ -51,7 +51,7 @@ export function renderTrace(trace) {
     const total = trace.steps.reduce((sum, st) => sum + (st.ms || 0), 0);
     if (total) parts.push(`Answered in ${formatSeconds(total)}`);
   }
-  if (trace.words) parts.push(`${trace.words} words`);
+  if (trace.words) parts.push(`${trace.words} word${trace.words === 1 ? "" : "s"}`);
   const summary = el('summary', '', '');
   summary.append(el('span', 'step-icon', trace.outcome === 'error' ? '✕' : trace.outcome === 'stopped' ? '■' : '✓'), el('span', '', parts.join(' · ') || 'Done'));
   details.append(summary);
