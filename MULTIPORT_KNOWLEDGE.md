@@ -72,7 +72,7 @@ is needed.
   great for quick everyday questions and following instructions. Limits per person: 60 messages
   per minute, daily limit 500 messages.
 - **Balanced** (Mistral Small 3.1 24B, by Mistral AI in France): a well-rounded middle option,
-  clear and concise, good at writing, summaries and many languages. Limits per person: 40 messages
+  clear and concise, good at writing, summaries and many languages. It can also look at images. Limits per person: 40 messages
   per minute, daily limit 300 messages.
 - **Coder** (Qwen 2.5 Coder 32B): best for programming, such as writing, explaining and
   fixing code. It can also make complete **HTML files** (web pages, websites, small web apps):
@@ -112,8 +112,9 @@ each step.
 ## Images: show PortAI a picture, or ask it to create one
 - **Look at images:** tap **🖼️ Image** in the message box (or paste a screenshot, or drag
   and drop a picture) and ask about it: "What's wrong in this screenshot?", "What plant is
-  this?", "Read the text in this photo". Up to 4 images per message. PortAI uses the
-  Regular model (Gemma 4), which can see images, even if another model is selected.
+  this?", "Read the text in this photo". Up to 4 images per message. **Regular** (Gemma 4) and
+  **Balanced** (Mistral Small 3.1) can see images; if another model is selected, PortAI uses
+  Regular for that message automatically.
 - **Real photos from the web:** ask "Show me pictures of the Eiffel Tower", "Photos of Tokyo at
   night" or "What does a capybara look like?" and PortAI finds real, openly licensed photos
   (Openverse and Wikimedia Commons). PortAI's server fetches them, so photo sites never see your
