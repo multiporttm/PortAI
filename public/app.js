@@ -740,10 +740,13 @@ async function send(text, attachments = []) {
         model: chat.model,
         temperature: state.settings.temperature,
         search: state.searchAvailable && state.settings.webSearch !== 'off' ? 'auto' : false,
-        messages: chat.messages.filter((m) => !m.error).map((m) => {
-          // Only the new message's images are sent (full size); older ones are just mentioned.
+        messages: chat.messages.filter((m) => !m.error).map((m, i, all) => {
+          // New images are sent full size. Images from recent messages are re-sent as small copies,
+          // so PortAI still remembers them ("compare it with the first one"); older ones are just mentioned.
           if (m === userMsg && attachments.length) return { role: m.role, content: m.content, images: attachments.map((a) => a.full) };
-          const note = m.images?.length && m.role === 'user' ? `\n\n[The user attached ${m.images.length === 1 ? 'an image' : `${m.images.length} images`} here.]` : '';
+          const imgs = m.role === 'user' ? (m.images || []).filter(isImageData) : [];
+          if (imgs.length && i >= all.length - 8) return { role: m.role, content: m.content, images: imgs.slice(0, 4) };
+          const note = imgs.length ? `\n\n[The user attached ${imgs.length === 1 ? 'an image' : `${imgs.length} images`} here earlier.]` : '';
           return { role: m.role, content: (m.content + note).trim() || '(image)' };
         }),
       }),
@@ -797,7 +800,8 @@ async function send(text, attachments = []) {
           else live.note('search', `Web search skipped · ${msg.reason}`);
         }
         if (msg.status === 'vision') {
-          live.start('viewing', `Looking at your image${msg.count > 1 ? 's' : ''} with ${msg.model}`, `Looked at ${msg.count > 1 ? `${msg.count} images` : 'your image'}`);
+          if (msg.earlier) live.start('viewing', `Looking at the images from earlier with ${msg.model}`, 'Looked at the images from earlier');
+          else live.start('viewing', `Looking at your image${msg.count > 1 ? 's' : ''} with ${msg.model}`, `Looked at ${msg.count > 1 ? `${msg.count} images` : 'your image'}`);
         }
         if (msg.status === 'photo_searching') {
           live.start('photos', `Searching the web for pictures of “${msg.query.length > 50 ? msg.query.slice(0, 47) + '…' : msg.query}”`, 'Found pictures on the web');
