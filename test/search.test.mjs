@@ -186,3 +186,22 @@ test('short follow-ups use the conversation, not a bare name search', async () =
   assert.equal(lookupQuery(convo), null, 'left to the router, which reads the conversation');
   assert.equal(lookupQuery([{ role: 'user', content: 'Cape and ATT' }]), 'Cape and AT&T', 'first messages still look up names');
 });
+
+test('SearXNG instance is searched first when configured', async () => {
+  const { webSearch } = await import('../lib/portai-search.mjs');
+  const calls = [];
+  const fakeFetch = async (url) => {
+    const u = new URL(String(url));
+    calls.push(u.hostname);
+    if (u.hostname === 'searx.example') {
+      assert.equal(u.searchParams.get('format'), 'json');
+      assert.equal(u.searchParams.get('safesearch'), '2', 'strict in kid-safe mode');
+      return { ok: true, status: 200, text: async () => JSON.stringify({ results: [{ title: 'Cape - private mobile carrier', url: 'https://www.cape.co/', content: 'Cape is a privacy-first mobile carrier in the US.' }] }) };
+    }
+    throw new Error('offline'); // page reads and other providers fail: the snippet must survive
+  };
+  const r = await webSearch({}, 'Cape carrier', { searxngUrl: 'https://searx.example', kids: true, searchProviders: ['free'] }, fakeFetch);
+  assert.equal(r.provider, 'searxng');
+  assert.equal(calls[0], 'searx.example');
+  assert.match(r.items[0].description, /privacy-first mobile carrier/);
+});

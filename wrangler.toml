@@ -45,6 +45,10 @@ PORTAI_SEARCH_PROVIDERS = "ceramic,free"
 PORTAI_SEARCH_LIMITS = "20/150"  # searches per person: per minute / per day
 # Wikipedia asks apps for contact details in requests; set e.g. "https://your-site; you@example.com"
 PORTAI_SEARCH_CONTACT = ""
+# Optional: your own SearXNG instance (https://docs.searxng.org), with "json" added to
+# search.formats in its settings.yml. When set, PortAI searches it first (real Google/Bing/
+# DuckDuckGo results, no API key). Leave empty to skip. Most public instances block apps.
+PORTAI_SEARXNG_URL = ""
 
 # Apertus (Swiss open model) - switch back when Cloudflare gives your account
 # access (it currently returns error 5018):
