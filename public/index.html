@@ -51,8 +51,6 @@
       <nav id="chat-list" class="chat-list" aria-label="Conversations"></nav>
       <div class="sidebar-foot">
         <div class="privacy-badge" title="No ads, no tracking. Chat history stays encrypted on this device.">🔒 Private · No ads · No tracking</div>
-        <button id="open-account" class="btn ghost block account-btn" hidden></button>
-        <button id="open-settings" class="btn ghost block">⚙ Settings &amp; privacy</button>
       </div>
     </aside>
     <div id="scrim" class="scrim" hidden></div>
@@ -73,6 +71,17 @@
           <input type="checkbox" id="ghost-toggle">
           <span class="ghost-pill">👻 Ghost</span>
         </label>
+        <div class="user-menu">
+          <button type="button" id="user-button" class="user-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="user-dropdown" aria-label="Account, settings and parental controls">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="user-dot" hidden></span>
+          </button>
+          <div id="user-dropdown" class="menu" role="menu" hidden>
+            <button type="button" id="open-account" class="menu-item" role="menuitem" hidden></button>
+            <button type="button" id="open-settings" class="menu-item" role="menuitem">⚙️ Settings &amp; privacy</button>
+            <button type="button" id="open-parental" class="menu-item" role="menuitem">🛡️ Parental controls</button>
+          </div>
+        </div>
       </header>
 
       <section id="messages" class="messages" aria-live="polite">
@@ -159,6 +168,44 @@
     </form>
   </dialog>
   <!-- Account: sign in / create / manage -->
+  <dialog id="parental" class="dialog">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2>🛡️ Parental controls</h2>
+        <button type="button" class="icon-btn" id="parental-close" aria-label="Close">✕</button>
+      </div>
+      <p class="muted" id="pc-intro" hidden>Make PortAI safer for kids on this device. A parent PIN is needed to change or turn off these settings.</p>
+      <!-- Options (shown while setting up and after unlocking) -->
+      <div id="parental-options" hidden>
+        <p class="pc-always">✅ <strong>Kid-safe answers</strong> are always on: age-appropriate replies, no adult or graphic content, no asking for personal details, and gentle help if a child seems upset or unsafe.</p>
+        <label class="check"><input type="checkbox" id="pc-block-images" checked> Block creating images (🍎 Neon Apple)</label>
+        <label class="check"><input type="checkbox" id="pc-block-photos"> Block photos from the web</label>
+        <label class="check"><input type="checkbox" id="pc-block-search"> Block web search</label>
+        <label class="check"><input type="checkbox" id="pc-keep-history" checked> Keep chat history (no 👻 Ghost mode, no deleting chats)</label>
+        <p class="muted small">These settings are saved on this device only. Clearing the browser's data removes them.</p>
+        <div id="parental-manage" hidden>
+          <button type="button" id="pc-change-pin" class="btn ghost block">Change PIN</button>
+          <button type="button" id="pc-turn-off" class="btn danger block">Turn off parental controls</button>
+        </div>
+      </div>
+      <!-- Not set up yet -->
+      <form id="parental-setup" class="account-form" hidden>
+        <label for="pc-pin">Create a parent PIN (4–8 digits)</label>
+        <input id="pc-pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password" required>
+        <input id="pc-pin2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" autocomplete="new-password" placeholder="Repeat PIN" aria-label="Repeat PIN" required>
+        <p class="error" id="pc-setup-error" role="alert"></p>
+        <button class="btn primary block">Turn on parental controls</button>
+      </form>
+      <!-- Locked: ask for the PIN -->
+      <form id="parental-unlock" class="account-form" hidden>
+        <p class="muted">Parental controls are on. Enter the parent PIN to change them.</p>
+        <input id="pc-unlock-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Parent PIN" aria-label="Parent PIN" required>
+        <p class="error" id="pc-unlock-error" role="alert"></p>
+        <button class="btn primary block">Unlock</button>
+      </form>
+    </div>
+  </dialog>
+
   <dialog id="account" class="dialog">
     <div class="dialog-body">
       <div class="dialog-head">
