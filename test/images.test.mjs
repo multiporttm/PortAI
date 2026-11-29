@@ -117,3 +117,27 @@ test('"show me pictures of ..." finds real photos instead of drawing', async () 
   assert.equal(photos[0].credit, 'Ann · BY 2.0');
   assert.equal(photos[0].page, 'https://flickr.example/1');
 });
+
+test('PortAI remembers earlier images in the chat', async () => {
+  const AI = fakeAI();
+  const events = await chat(AI, [
+    { role: 'user', content: 'What is this?', images: [PNG] },
+    { role: 'assistant', content: 'A red square.' },
+    { role: 'user', content: 'And this one? Is it the same as the first?', images: [PNG.replace('ggg', 'ggh')] },
+  ], '@cf/zai-org/glm-4.7-flash');
+  const call = AI.calls.find((c) => c.input.stream);
+  assert.equal(call.model, '@cf/google/gemma-4-26b-a4b-it');
+  const userParts = call.input.messages.filter((m) => m.role === 'user').map((m) => (Array.isArray(m.content) ? m.content.filter((p) => p.type === 'image_url').length : 0));
+  assert.deepEqual(userParts, [1, 1], 'both the first and the new image are visible');
+  assert.ok(events.some((e) => e.status === 'vision'));
+
+  // A text follow-up about an earlier image still goes to the model that can see.
+  const AI2 = fakeAI();
+  const ev2 = await chat(AI2, [
+    { role: 'user', content: 'What is this?', images: [PNG] },
+    { role: 'assistant', content: 'A red square.' },
+    { role: 'user', content: 'What colour was it again?' },
+  ], '@cf/zai-org/glm-4.7-flash');
+  assert.equal(AI2.calls.find((c) => c.input.stream).model, '@cf/google/gemma-4-26b-a4b-it');
+  assert.ok(ev2.find((e) => e.status === 'vision').earlier);
+});
