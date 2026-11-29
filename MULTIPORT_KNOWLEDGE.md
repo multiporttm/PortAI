@@ -806,6 +806,15 @@ Standard-time offsets from UTC (many places add +1 hour for daylight saving time
 - **Aguamarina** (an area of the resort): adults travelling without kids should skip it; families should go there.
 - Prices, opening hours and facilities can change, so check clubmed.us for current details and bookings.
 
+## Club Med Punta Cana (Dominican Republic)
+<!-- topics: club med, punta cana, club med punta cana, punta cana club med, club med dominican republic, club med caribbean, punta cana resort, punta cana all inclusive, zen oasis, club med kids club, club med circus, club med trapeze, club med resorts -->
+- **Club Med Punta Cana** is a large all-inclusive Club Med beach resort in Punta Cana, on the east coast of the Dominican Republic. It's one of Club Med's best-known family resorts, with about 600 m of private beach and dozens of activities.
+- **For families:** kids' clubs by age (from babies up to teens, ages vary by club), plus a well-known Circus School / Circus Camp where kids (and adults) can try the flying trapeze and trampoline.
+- **For adults:** the **Zen Oasis** is an adults-only area with its own quiet pool, bar and rooms, so couples or adults can relax away from the family areas.
+- **Activities:** water sports (sailing, kayaking, snorkelling), tennis, the flying trapeze, fitness classes and evening shows; golf is nearby. Meals and drinks are included.
+- Club Med also has another Dominican Republic resort, **Club Med Michès Playa Esmeralda** (Exclusive Collection, more upscale and quieter).
+- Facilities, age ranges and prices change, so check clubmed.us for current details and bookings. (See also: Club Med Cancún Yucatán.)
+
 ## Apple devices: ecosystem, text replacement and which to buy
 <!-- topics: apple ecosystem, mac, macbook, macbook air, macbook pro, macbook neo, ipad, ipad a16, cheapest ipad, iphone, iphone 17, apple watch, apple watch se, which mac, which ipad, which iphone, which laptop, mac or windows, mac vs windows, switch from windows, text replacement, text shortcuts, keyboard shortcuts iphone, apple tips, apple tricks -->
 - **Why people like Apple's ecosystem:** a Mac, iPad, iPhone and Apple Watch work together (for example sharing files, messages, passwords and copy-paste across devices). Some people switch from Windows PCs after problems such as memory (RAM) issues and slowdowns.
