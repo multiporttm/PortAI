@@ -476,7 +476,11 @@ function dataUriToFile(src, name) {
  * (A plain download link opens a blank page in iOS Home Screen apps.)
  */
 async function saveImage(src) {
-  const file = dataUriToFile(src, `neon-apple-${new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-')}.jpg`);
+  return saveFile(dataUriToFile(src, `neon-apple-${new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-')}.jpg`));
+}
+
+/** Save a file: share sheet on phones/tablets (Save to Files), normal download on computers. */
+async function saveFile(file) {
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
@@ -647,6 +651,12 @@ function copyText(text, btn) {
 $('#messages').addEventListener('click', (e) => {
   const btn = e.target.closest('.copy-code');
   if (btn) copyText(btn.closest('.code-block').querySelector('code').textContent, btn);
+  const dl = e.target.closest('.download-code');
+  if (dl) {
+    const code = dl.closest('.code-block').querySelector('code').textContent;
+    const title = code.match(/<title[^>]*>([^<]{1,60})<\/title>/i)?.[1].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    saveFile(new File([code], `${title || 'portai-page'}.html`, { type: 'text/html' }));
+  }
 });
 
 // Follow the reply while it streams, but stop as soon as the user scrolls up to

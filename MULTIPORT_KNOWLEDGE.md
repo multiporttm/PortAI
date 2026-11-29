@@ -69,7 +69,9 @@ is needed.
 - **Mini** (IBM Granite 4.0 Micro): the smallest and lightest. Best for quick, simple
   questions. Limits per person: 60 messages per minute, daily limit 500 messages.
 - **Coder** (Qwen 2.5 Coder 32B): best for programming, such as writing, explaining and
-  fixing code. Limits per person: 15 messages per minute, daily limit 100 messages.
+  fixing code. It can also make complete **HTML files** (web pages, websites, small web apps):
+  ask "Make me an HTML page for my bakery" and tap **⤓ Download .html** above the code to save
+  it. Other models will ask you to switch to Coder for HTML files. Limits per person: 15 messages per minute, daily limit 100 messages.
 - **Pro** (gpt-oss-120b): the largest model, for harder questions and reasoning. Limits per person: 20 messages per minute, daily limit 150 messages.
 - **🍎 Neon Apple** (FLUX.1 schnell): PortAI's image creator. It isn't picked from the menu: just ask
   PortAI to draw or create an image. Limits per person: 5 images per minute, 30 per day.

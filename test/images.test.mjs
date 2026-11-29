@@ -141,3 +141,20 @@ test('PortAI remembers earlier images in the chat', async () => {
   assert.equal(AI2.calls.find((c) => c.input.stream).model, '@cf/google/gemma-4-26b-a4b-it');
   assert.ok(ev2.find((e) => e.status === 'vision').earlier);
 });
+
+test('HTML files: Coder writes them, other models say "switch to Coder"', async () => {
+  const { wantsHtmlFile, composeSystemPrompt, buildConfig } = await import('../lib/portai-core.mjs');
+  assert.equal(wantsHtmlFile('Make me an HTML file for a bakery'), true);
+  assert.equal(wantsHtmlFile('create a website for my dog walking business'), true);
+  assert.equal(wantsHtmlFile('what is HTML?'), false);
+  const models = { PORTAI_MODELS: '@cf/google/gemma-4-26b-a4b-it,@cf/qwen/qwen2.5-coder-32b-instruct', PORTAI_MODEL_LABELS: 'Regular,Coder' };
+  const cfg = buildConfig(models);
+  const coder = cfg.models.find((m) => /coder/.test(m.id));
+  assert.match(composeSystemPrompt(cfg, coder.id), /Download \.html/);
+  assert.doesNotMatch(composeSystemPrompt(cfg, cfg.models[0].id), /Download \.html/);
+  const env = { AI: fakeAI(), ...models };
+  const req = new Request('https://x/api/chat', { method: 'POST', body: JSON.stringify({ model: cfg.models[0].id, messages: [{ role: 'user', content: 'Make me a website for my bakery' }] }) });
+  const text = await (await onRequestPost({ request: req, env, waitUntil: () => {} })).text();
+  assert.match(text, /switch to Coder/);
+  assert.ok(!env.AI.calls.some((c) => c.input.stream), 'no model call');
+});

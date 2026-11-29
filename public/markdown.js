@@ -38,7 +38,10 @@ export function renderMarkdown(src) {
       i++;
       while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) body.push(lines[i++]);
       i++; // closing fence (or EOF while streaming)
-      out.push(`<div class="code-block"><div class="code-head"><span>${esc(lang || 'code')}</span><button class="copy-code" type="button">Copy</button></div><pre><code>${esc(body.join('\n'))}</code></pre></div>`);
+      // Complete HTML pages get a download button (the Coder model writes these).
+      const isHtml = /^html?$/i.test(lang) || /^\s*(<!doctype html|<html[\s>])/i.test(body.join('\n'));
+      const download = isHtml ? '<button class="download-code" type="button">⤓ Download .html</button>' : '';
+      out.push(`<div class="code-block"><div class="code-head"><span>${esc(lang || 'code')}</span><span class="code-actions">${download}<button class="copy-code" type="button">Copy</button></span></div><pre><code>${esc(body.join('\n'))}</code></pre></div>`);
       continue;
     }
 
