@@ -6,9 +6,11 @@
 // the deploy's version in its URL (?v=abc123), so a new deploy always loads new files.
 
 import { versionImports } from '../lib/portai-version.mjs';
+import { anonymize } from '../lib/portai-privacy.mjs';
 
 export async function onRequest({ request, next, env }) {
-  const res = await next();
+  // Privacy first: strip the visitor's IP address before anything else runs (see lib/portai-privacy.mjs).
+  const res = await next(await anonymize(request, env));
   const v = String(env.CF_PAGES_COMMIT_SHA || '').slice(0, 12);
   if (!v || res.status !== 200 || request.method !== 'GET') return res;
   const type = res.headers.get('content-type') || '';
