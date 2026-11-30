@@ -215,8 +215,10 @@ each step.
   security cookie when it checks for bots.
 - PortAI's server doesn't log or store your messages. It relays them to the model and
   streams the answer back.
-- For rate limits, IP addresses are only stored as scrambled, salted hashes that are
-  deleted after their one-minute or one-day window.
+- **IP addresses are stripped at the edge:** the very first step on Cloudflare's server turns
+  your IP address into a one-way scrambled code and deletes every IP header, before any other
+  PortAI code runs. Chat, search, link reading and accounts never see your IP. The code is only
+  used to count messages for rate limits and is deleted after its one-minute or one-day window.
 - The Plus Jakarta Sans font and all code are served from PortAI itself, so no outside service sees
   your visit.
 - PortAI is open source under the Mozilla Public License 2.0 (MPL-2.0).
