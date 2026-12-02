@@ -3,7 +3,7 @@
 import { Vault } from './vault.js';
 import * as Account from './account.js';
 import { friendlyError } from './errors.js';
-import { LiveSteps, renderTrace, mentionsMultiport } from './status.js';
+import { LiveSteps, renderTrace } from './status.js';
 import { renderMarkdown } from './markdown.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -821,6 +821,10 @@ async function send(text, attachments = []) {
           if (live.phase === 'searching') live.relabel(`Web search skipped · ${msg.reason}`);
           else live.note('search', `Web search skipped · ${msg.reason}`);
         }
+        if (msg.status === 'knowledge' && Array.isArray(msg.sources)) {
+          reply.sources = [...(reply.sources || []), ...msg.sources];
+          live.note('knowledge', `Checked Multiport knowledge · ${msg.sources.length} section${msg.sources.length === 1 ? '' : 's'}`);
+        }
         if (msg.status === 'vision') {
           if (msg.earlier) live.start('viewing', `Looking at the images from earlier with ${msg.model}`, 'Looked at the images from earlier');
           else live.start('viewing', `Looking at your image${msg.count > 1 ? 's' : ''} with ${msg.model}`, `Looked at ${msg.count > 1 ? `${msg.count} images` : 'your image'}`);
@@ -846,7 +850,7 @@ async function send(text, attachments = []) {
         }
         if (msg.status === 'thinking' && ['connecting', 'searching', 'reading', 'viewing'].includes(live.phase)) {
           live.start('thinking', 'Thinking', 'Thought');
-          if (mentionsMultiport(text)) live.note('knowledge', 'Checked Multiport knowledge');
+
         }
         if (msg.status === 'switched') {
           live.note('switch', `${msg.from} was ${msg.reason === 'busy' ? 'busy' : 'unavailable'}, switched to ${msg.to}`);
