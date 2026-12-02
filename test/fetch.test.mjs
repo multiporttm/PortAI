@@ -46,8 +46,8 @@ test('chat reads a pasted link without opting in to web search', async () => {
     const req = new Request('https://x/api/chat', { method: 'POST', body: JSON.stringify({ messages: [{ role: 'user', content: 'What is this? https://lumo.proton.me/' }] }) });
     const text = await (await onRequestPost({ request: req, env: { AI, PORTAI_MODELS: '@cf/a/regular', PORTAI_HEDGE_MS: '0' }, waitUntil: () => {} })).text();
     const events = text.split('\n\n').filter((e) => e.startsWith('data: {')).map((e) => JSON.parse(e.slice(6)));
-    assert.deepEqual(events.filter((e) => e.status).map((e) => e.status), ['reading', 'read', 'thinking']);
-    assert.equal(events[0].host, 'lumo.proton.me');
+    assert.deepEqual(events.filter((e) => e.status && e.status !== 'knowledge').map((e) => e.status), ['reading', 'read', 'thinking']);
+    assert.equal(events.find((e) => e.status === 'reading').host, 'lumo.proton.me');
     assert.match(input.messages[0].content, /<shared_pages>[\s\S]*keeps no logs/);
     assert.ok(!events.some((e) => e.status === 'searching'), 'web search stays opt-in');
   } finally {

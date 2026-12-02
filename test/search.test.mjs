@@ -61,7 +61,7 @@ test('chat with search: status events, results in the system prompt, per-person 
   };
   let events = await chat(true);
   const statuses = events.filter((e) => e.status).map((e) => e.status);
-  assert.deepEqual(statuses, ['searching', 'searched', 'thinking']);
+  assert.deepEqual(statuses.filter((x) => x !== 'knowledge'), ['searching', 'searched', 'thinking']);
   assert.equal(events.find((e) => e.status === 'searched').sources[0].url, 'https://lumo.proton.me/');
   assert.match(input.messages[0].content, /<web_results>[\s\S]*Lumo is Proton’s privacy-first AI assistant/);
 
@@ -205,4 +205,13 @@ test('SearXNG instance is searched first when configured', async () => {
   assert.equal(r.provider, 'searxng');
   assert.equal(calls[0], 'searx.example');
   assert.match(r.items[0].description, /privacy-first mobile carrier/);
+});
+
+test('Multiport knowledge counts as a source', async () => {
+  const { knowledgeSources } = await import('../lib/portai-core.mjs');
+  const src = knowledgeSources([{ role: 'user', content: 'what is Club Med Punta Cana' }]);
+  assert.match(src[0].title, /^Multiport knowledge: Club Med Punta Cana/);
+  assert.match(src[0].url, /MULTIPORT_KNOWLEDGE\.md#club-med-punta-cana-dominican-republic$/);
+  assert.deepEqual(knowledgeSources([{ role: 'user', content: 'What is Multiport Lunchbox AI?' }]).map((x) => x.title), ['Multiport knowledge: About Multiport']);
+  assert.deepEqual(knowledgeSources([{ role: 'user', content: 'Write a poem about the sea' }]), []);
 });
