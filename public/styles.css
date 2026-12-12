@@ -523,3 +523,5 @@ body.resizing *, body.resizing *::before, body.resizing *::after { transition: n
 #parental-manage[hidden], #parental-options[hidden], #pc-intro[hidden], #parental-setup[hidden], #parental-unlock[hidden] { display: none; }
 .small { font-size: 12.5px; }
 #web-toggle:disabled { opacity: .5; cursor: not-allowed; }
+.menu-sep { height: 1px; background: var(--border); margin: 6px 8px; }
+a.menu-item { text-decoration: none; display: block; }
