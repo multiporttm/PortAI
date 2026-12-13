@@ -116,7 +116,7 @@ function securityHeaders(cfg) {
       "default-src 'self'",
       "script-src 'self'",
       "style-src 'self'",
-      "img-src 'self' data:",
+      "img-src 'self' data: https://alternativeto.net",
       "connect-src 'self'",
       "font-src 'self'",
       "object-src 'none'",
