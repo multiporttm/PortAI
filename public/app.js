@@ -853,7 +853,9 @@ async function send(text, attachments = []) {
 
         }
         if (msg.status === 'switched') {
-          live.note('switch', `${msg.from} was ${msg.reason === 'busy' ? 'busy' : 'unavailable'}, switched to ${msg.to}`);
+          live.note('switch', msg.reason === 'fair-share' ? `Answered with ${msg.to} to share today's free AI fairly`
+            : msg.reason === 'economy' || msg.reason === 'saver' ? `Answered with ${msg.to} to save today's free AI allowance`
+            : `${msg.from} was ${msg.reason === 'busy' ? 'busy' : 'unavailable'}, switched to ${msg.to}`);
         }
         if (msg.delta) {
           if (live.phase !== 'writing') { live.start('writing', 'Writing', 'Wrote reply'); bubble.hidden = false; }

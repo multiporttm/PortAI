@@ -197,6 +197,11 @@ each step.
   model, or come back after midnight UTC.
 - **"Today's free AI allowance has been used up"**: PortAI's shared free daily AI capacity
   ran out. It resets at midnight UTC.
+- **Fair sharing:** PortAI runs on a free daily AI allowance shared by everyone. Each person gets
+  a fair share: past it, PortAI answers with the light Mini model ("Answered with Mini to share
+  today's free AI fairly"), and far past it you're asked to come back after midnight UTC. When the
+  shared allowance runs low, the bigger models (Coder, Pro, Balanced) answer with Regular or Mini
+  so PortAI keeps working for everyone.
 - **"The model is busy right now"**: Cloudflare's servers are briefly overloaded. Try
   again in a moment.
 - **"Cloudflare security check needed"**: refresh the page so Cloudflare can verify your
