@@ -29,7 +29,7 @@ PORTAI_MODELS = "@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/ibm
 # and each model's per-person limit as "messages per minute/messages per day".
 PORTAI_MODEL_LABELS = "Regular,Lite,Mini,Mini+,Balanced,Coder,Pro"
 PORTAI_MODEL_BASES = "Gemma 4 26B,GLM-4.7 Flash,IBM Granite 4.0 Micro,PhoneLLM Mini (Nemotron Nano),Mistral Small 3.1 24B,Qwen 2.5 Coder 32B,gpt-oss-120b"
-PORTAI_MODEL_LIMITS = "60/500,60/500,60/500,60/500,40/300,15/100,20/150"
+PORTAI_MODEL_LIMITS = "12/60,12/60,20/100,12/60,5/20,4/15,4/15"
 # If a model hasn't started answering after 5 s (busy/queued at Cloudflare), a backup
 # model is started too and whichever answers first is used. First match that isn't the
 # chosen model is the backup.
@@ -42,7 +42,7 @@ PORTAI_HEDGE_MS = "5000"
 # Only the search query is sent.
 PORTAI_SEARCH = "1"
 PORTAI_SEARCH_PROVIDERS = "ceramic,free"
-PORTAI_SEARCH_LIMITS = "20/150"  # searches per person: per minute / per day
+PORTAI_SEARCH_LIMITS = "10/60"  # searches per person: per minute / per day
 # Wikipedia asks apps for contact details in requests; set e.g. "https://your-site; you@example.com"
 PORTAI_SEARCH_CONTACT = ""
 # Optional: your own SearXNG instance (https://docs.searxng.org), with "json" added to
@@ -63,5 +63,8 @@ PORTAI_SEARXNG_URL = "https://search.multiportllc.com"
 PORTAI_API_BASE = "https://api.publicai.co/v1"
 
 # Per-person limits (counted in D1, shared by all Cloudflare servers; IPs stored only as hashes).
-PORTAI_RATE_LIMIT = "60"    # messages per minute across all models (1 per second; only bots hit this)
-PORTAI_DAILY_LIMIT = "500"  # messages per day across all models (resets at midnight UTC)
+PORTAI_RATE_LIMIT = "15"    # messages per minute across all models
+PORTAI_DAILY_LIMIT = "100"  # messages per day across all models (resets at midnight UTC)
+PORTAI_IMAGE_LIMITS = "2/8"  # Neon Apple images per person: per minute / per day
+PORTAI_PERSON_NEURONS = "800"  # fair share of the ~10,000 free neurons a day (8%); see lib/portai-budget.mjs
+PORTAI_MAX_TOKENS = "1200"  # longest reply (Coder may use 2048 for whole HTML files)

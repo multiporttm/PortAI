@@ -64,25 +64,25 @@ is needed.
 
 ## Models (pick one with the model menu at the top)
 - **Regular** (Gemma 4 26B): the default. A good all-rounder for everyday questions, writing
-  and explanations. Limits per person: 60 messages per minute, daily limit 500 messages.
-- **Lite** (GLM-4.7 Flash): fast replies and strong support for 100+ languages. Limits per person: 60 messages per minute, daily limit 500 messages.
+  and explanations. Limits per person: 12 messages per minute, daily limit 60 messages.
+- **Lite** (GLM-4.7 Flash): fast replies and strong support for 100+ languages. Limits per person: 12 messages per minute, daily limit 60 messages.
 - **Mini** (IBM Granite 4.0 Micro): the smallest and lightest. Best for quick, simple
-  questions. Limits per person: 60 messages per minute, daily limit 500 messages.
+  questions. Limits per person: 20 messages per minute, daily limit 100 messages.
 - **Mini+** (PhoneLLM Mini, based on NVIDIA Nemotron Nano 30B): fast like Mini but smarter;
-  great for quick everyday questions and following instructions. Limits per person: 60 messages
-  per minute, daily limit 500 messages.
+  great for quick everyday questions and following instructions. Limits per person: 12 messages
+  per minute, daily limit 60 messages.
 - **Balanced** (Mistral Small 3.1 24B, by Mistral AI in France): a well-rounded middle option,
-  clear and concise, good at writing, summaries and many languages. It can also look at images. Limits per person: 40 messages
-  per minute, daily limit 300 messages.
+  clear and concise, good at writing, summaries and many languages. It can also look at images. Limits per person: 5 messages
+  per minute, daily limit 20 messages.
 - **Coder** (Qwen 2.5 Coder 32B): best for programming, such as writing, explaining and
   fixing code. It can also make complete **HTML files** (web pages, websites, small web apps):
   ask "Make me an HTML page for my bakery" and tap **⤓ Download .html** above the code to save
-  it. Other models will ask you to switch to Coder for HTML files. Limits per person: 15 messages per minute, daily limit 100 messages.
-- **Pro** (gpt-oss-120b): the largest model, for harder questions and reasoning. Limits per person: 20 messages per minute, daily limit 150 messages.
+  it. Other models will ask you to switch to Coder for HTML files. Limits per person: 4 messages per minute, daily limit 15 messages.
+- **Pro** (gpt-oss-120b): the largest model, for harder questions and reasoning. Limits per person: 4 messages per minute, daily limit 15 messages.
 - **🍎 Neon Apple** (FLUX.1 schnell): PortAI's image creator. It isn't picked from the menu: just ask
-  PortAI to draw or create an image. Limits per person: 5 images per minute, 30 per day.
-- On top of the per-model limits, each person can send up to 60 messages per minute and
-  500 per day across all models.
+  PortAI to draw or create an image. Limits per person: 2 images per minute, 8 per day.
+- On top of the per-model limits, each person can send up to 15 messages per minute and
+  100 per day across all models. Limits are small so PortAI stays free and fair for everyone.
 - If the chosen model is busy and hasn't started answering within about 5 seconds, PortAI
   also asks a backup model and uses whichever answers first. The steps then show, for
   example, "Regular was busy, switched to Lite".
@@ -106,7 +106,7 @@ each step.
   currency exchange rates (European Central Bank via Frankfurter) and word definitions
   (Wiktionary). Try "weather in Chicago", "time in Tokyo", "100 USD to EUR" or
   "define serendipity".
-- Limit: 20 searches per minute and 150 per day per person. If the limit is reached, PortAI
+- Limit: 10 searches per minute and 60 per day per person. If the limit is reached, PortAI
   still answers, just without searching.
 
 ## Images: show PortAI a picture, or ask it to create one
@@ -122,7 +122,7 @@ each step.
 - **Create images with 🍎 Neon Apple:** Neon Apple is PortAI's image creator. Ask "Draw a cat
   astronaut", "Generate an image of a castle at sunset" or "Make a logo for my bakery" and Neon
   Apple creates it ("show me pictures of …" finds real photos instead). It runs on the open FLUX.1 schnell model on Cloudflare (zero data retention). Tap an image to enlarge it, or **⤓ Save image** to keep it (on iPhone and iPad this opens the share sheet with Save Image).
-  Limit: 5 images per minute and 30 per day per person.
+  Limit: 2 images per minute and 8 per day per person.
 - Images are resized in your browser before sending. A small copy is kept in your
   encrypted chat history; nothing is stored on PortAI's servers.
 
