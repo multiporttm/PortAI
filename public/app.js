@@ -1062,7 +1062,13 @@ $('#user-button').addEventListener('click', (e) => {
   const open = $('#user-dropdown').hidden;
   $('#user-dropdown').hidden = !open;
   $('#user-button').setAttribute('aria-expanded', String(open));
-  if (open) $('#user-dropdown .menu-item:not([hidden])')?.focus();
+  if (open) {
+    // The AlternativeTo badge loads only when the menu is opened (no referrer), so visitors
+    // who never open it never contact alternativeto.net.
+    const badge = $('#user-dropdown img[data-src]');
+    if (badge && !badge.src) badge.src = badge.dataset.src;
+    $('#user-dropdown .menu-item:not([hidden])')?.focus();
+  }
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('.user-menu')) closeUserMenu(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#user-dropdown').hidden) closeUserMenu(true); });

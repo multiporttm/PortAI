@@ -525,3 +525,5 @@ body.resizing *, body.resizing *::before, body.resizing *::after { transition: n
 #web-toggle:disabled { opacity: .5; cursor: not-allowed; }
 .menu-sep { height: 1px; background: var(--border); margin: 6px 8px; }
 a.menu-item { text-decoration: none; display: block; }
+.menu-badge { padding: 8px 12px; }
+.menu-badge img { display: block; width: 203px; height: auto; max-width: 100%; }

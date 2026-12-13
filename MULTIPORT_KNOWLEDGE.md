@@ -221,6 +221,9 @@ each step.
   used to count messages for rate limits and is deleted after its one-minute or one-day window.
 - The Plus Jakarta Sans font and all code are served from PortAI itself, so no outside service sees
   your visit.
+- One exception: opening the 👤 account menu loads AlternativeTo's "PortAI | AlternativeTo" badge
+  image from alternativeto.net (without saying which page you came from). Visitors who never open
+  the menu never contact AlternativeTo.
 - PortAI is open source under the Mozilla Public License 2.0 (MPL-2.0).
 - Privacy Policy: https://multiportllc.com/privacy · Terms: https://multiportllc.com/terms
 
