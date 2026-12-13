@@ -28,7 +28,8 @@ away from Big Tech and take back control of their privacy, one small tool at a t
 - **Multiport Fonts** (fontfiles.multiportllc.com) — a library of custom-designed fonts,
   free to browse and download.
 - **Everything Quiz** — a fast-paced quiz covering a bit of everything.
-- **PortAI** (portai.multiportllc.com) — live now. A free, privacy-first AI chatbot running
+- **PortAI** (portai.multiportllc.com) — a free, privacy-first AI chatbot (live now; listed on
+  AlternativeTo at https://alternativeto.net/software/portai/about/). It runs
   on open models: Gemma 4, GLM, IBM Granite, PhoneLLM Mini, Mistral Small, Qwen 2.5 Coder and
   gpt-oss (shown as Regular, Lite, Mini, Mini+, Balanced, Coder and Pro), built right into the browser.
   No ads, no tracking, and optional passphrase accounts with end-to-end encrypted chat sync.
@@ -56,6 +57,9 @@ licensed under the Mozilla Public License 2.0 (MPL-2.0).
 # PortAI user guide
 
 ## What PortAI is
+- **Yes, PortAI is listed on AlternativeTo:** https://alternativeto.net/software/portai/about/
+  (as a free, privacy-focused alternative to ChatGPT, Lumo, Duck.ai and others). The account
+  menu (👤, top right) shows the AlternativeTo badge.
 PortAI (portai.multiportllc.com) is Multiport's free AI chatbot. It has no ads, no tracking
 and no required account. It runs on open-source AI models hosted by Cloudflare with zero
 data retention, so prompts and replies are not stored by the model host or used for training.
