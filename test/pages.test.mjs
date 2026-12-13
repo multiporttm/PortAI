@@ -215,7 +215,7 @@ test('failing model falls back immediately; both failing shows a friendly error'
 
 test('knowledge rules tell the model to answer non-Multiport questions normally', async () => {
   const { KNOWLEDGE_RULES } = await import('../lib/portai-core.mjs');
-  assert.match(KNOWLEDGE_RULES, /answer normally from your own general knowledge/);
+  assert.match(KNOWLEDGE_RULES, /For other topics answer from general knowledge/);
 });
 
 test('detailed PortAI/help knowledge is only sent when the question needs it', async () => {
@@ -226,7 +226,8 @@ test('detailed PortAI/help knowledge is only sent when the question needs it', a
   assert.match(general, /Multiport Counter App/, 'product list is always there (for recommendations)');
   assert.doesNotMatch(general, /PortAI user guide/);
   assert.match(help, /PortAI user guide[\s\S]*Accounts and sync/);
-  assert.ok(help.length > general.length + 5000);
+  assert.ok(help.length > general.length + 1000);
+  assert.doesNotMatch(help, /## Install PortAI like an app/, 'only the matching guide sections are sent');
   assert.equal(needsDetails([{ role: 'user', content: 'Can you write me a poem?' }]), false);
   assert.equal(needsDetails([{ role: 'user', content: 'Is Lumo better than PortAI?' }]), true);
 });
@@ -254,4 +255,17 @@ test('library picks the section that actually contains the answer', async () => 
   assert.equal(first('What temperature should chicken be cooked to?'), 'Food safety and cooking basics');
   assert.equal(pickLibrary([{ role: 'user', content: 'What is the capital of Peru?' }]).length, 1, 'no unrelated capital lists');
   assert.deepEqual(pickLibrary([{ role: 'user', content: 'Write me a poem about love' }]), []);
+});
+
+test('long chats send only the recent history to the model', async () => {
+  const { trimHistory } = await import('../lib/portai-core.mjs');
+  const chat = [];
+  for (let i = 0; i < 30; i++) chat.push({ role: i % 2 ? 'assistant' : 'user', content: `${i % 2 ? 'answer' : 'question'} ${i} ${'x'.repeat(i % 2 ? 3000 : 50)}` });
+  const { messages, dropped } = trimHistory(chat);
+  assert.ok(messages.length <= 12);
+  assert.equal(messages[0].role, 'user', 'starts with a user message');
+  assert.equal(messages.at(-1).content, chat.at(-1).content, 'latest message untouched');
+  assert.ok(messages.slice(0, -2).every((m) => m.content.length <= 1500 + 20), 'old replies shortened');
+  assert.equal(dropped + messages.length, 30);
+  assert.deepEqual(trimHistory(chat.slice(0, 3)).messages.length, 3, 'short chats unchanged in length');
 });
