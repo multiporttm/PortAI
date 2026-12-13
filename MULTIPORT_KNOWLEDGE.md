@@ -219,9 +219,12 @@ each step.
   support@multiportllc.com.
 
 ## PortAI privacy, in detail
-- No ads, no analytics, no tracking scripts and no third-party code. A strict Content
-  Security Policy enforces this. PortAI itself sets no cookies; Cloudflare may set a
-  security cookie when it checks for bots.
+- No ads, no tracking, no cookies from PortAI and no third-party code in your browser. A strict
+  Content Security Policy enforces this. Cloudflare may set a security cookie when it checks for bots.
+- **Privacy-friendly analytics:** PortAI counts page visits with Plausible, a cookieless analytics
+  service that stores no personal data. It runs through PortAI's own server, so your browser never
+  contacts Plausible, and your IP address is never sent (Plausible gets a stand-in code instead, so
+  it can't see your location). It only counts visits: never your chats or anything you type.
 - PortAI's server doesn't log or store your messages. It relays them to the model and
   streams the answer back.
 - **IP addresses are stripped at the edge:** the very first step on Cloudflare's server turns

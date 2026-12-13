@@ -124,7 +124,7 @@ test('system prompt includes Multiport knowledge, rules and Port model name', as
   assert.doesNotMatch(sys, /PortAI Lite/);
   assert.match(sys, /<multiport_knowledge>[\s\S]*Multiport Counter App[\s\S]*<\/multiport_knowledge>/);
   assert.match(sys, /portai\.multiportllc\.com/);
-  assert.match(sys, /PortAI itself has no analytics/);
+  assert.match(sys, /PortAI itself has no ads or tracking; it only counts page visits with privacy-friendly Plausible/);
   assert.match(sys, /Never refer to yourself as Gemma, GLM/);
   assert.match(sys, /actively looking for a tool, app or website/);
   assert.match(sys, /No advertising\./);
