@@ -42,9 +42,16 @@ export async function onRequest({ request, params, waitUntil }) {
         'Content-Type': 'application/json',
         'User-Agent': request.headers.get('user-agent') || '',
         'X-Forwarded-For': standInAddress(clientId(request)),
+        // Plausible reads CF-Connecting-IP first; without it, Cloudflare's own outgoing address can be
+        // used and Plausible's bot filter drops the visit as data-center traffic.
+        'CF-Connecting-IP': standInAddress(clientId(request)),
+        // Plausible's debug flag (answers with the IP it would use; never recorded).
+        ...(request.headers.get('x-debug-request') === 'true' ? { 'X-Debug-Request': 'true' } : {}),
       },
     });
-    return new Response(res.body, { status: res.status, headers: { 'Content-Type': res.headers.get('content-type') || 'text/plain', 'Cache-Control': 'no-store' } });
+    const headers = { 'Content-Type': res.headers.get('content-type') || 'text/plain', 'Cache-Control': 'no-store' };
+    if (res.headers.get('x-plausible-dropped')) headers['X-Plausible-Dropped'] = res.headers.get('x-plausible-dropped');
+    return new Response(res.body, { status: res.status, headers });
   }
   return new Response('Not found', { status: 404 });
 }
