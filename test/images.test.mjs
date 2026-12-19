@@ -178,3 +178,14 @@ test('parental controls: kid-safe rules and blocked features', async () => {
   r = await send({ messages: [{ role: 'user', content: 'Help me with fractions' }] });
   assert.doesNotMatch(r.AI.calls.find((c) => c.input.stream).input.messages[0].content, /kid-safe mode/);
 });
+
+test('attached image + a change request edits the picture (Neon Apple)', async () => {
+  const { wantsImageEdit, requestedText } = await import('../lib/portai-core.mjs');
+  assert.equal(wantsImageEdit('can u make this look 3d, and add text above it that says Your own MathArt Block'), true);
+  assert.equal(wantsImageEdit('turn this into a cartoon'), true);
+  assert.equal(wantsImageEdit('What is in this image?'), false);
+  assert.equal(wantsImageEdit("What's wrong in this screenshot?"), false);
+  assert.equal(requestedText('add text above it in inter font that says Your own MathArt Block and anything else'), 'Your own MathArt Block');
+  assert.equal(requestedText('add the title "Summer Sale" at the top'), 'Summer Sale');
+  assert.equal(requestedText('make it blue'), '');
+});
