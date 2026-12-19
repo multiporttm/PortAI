@@ -585,7 +585,9 @@ async function addImageFiles(files) {
         full = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(file); });
       }
       const thumb = await shrinkImage(full, 640, 0.75).catch(() => full);
-      state.attachments.push({ full, thumb });
+      // FLUX.2 (image editing) takes images up to 512x512.
+      const small = await shrinkImage(full, 512, 0.88).catch(() => thumb);
+      state.attachments.push({ full, thumb, small });
     } catch {
       toast("Couldn't read that image. Try a JPEG or PNG.");
     }
@@ -765,7 +767,7 @@ async function send(text, attachments = []) {
         messages: chat.messages.filter((m) => !m.error).map((m, i, all) => {
           // New images are sent full size. Images from recent messages are re-sent as small copies,
           // so PortAI still remembers them ("compare it with the first one"); older ones are just mentioned.
-          if (m === userMsg && attachments.length) return { role: m.role, content: m.content, images: attachments.map((a) => a.full) };
+          if (m === userMsg && attachments.length) return { role: m.role, content: m.content, images: attachments.map((a) => a.full), editImages: attachments.map((a) => a.small || a.thumb) };
           const imgs = m.role === 'user' ? (m.images || []).filter(isImageData) : [];
           if (imgs.length && i >= all.length - 8) return { role: m.role, content: m.content, images: imgs.slice(0, 4) };
           const note = imgs.length ? `\n\n[The user attached ${imgs.length === 1 ? 'an image' : `${imgs.length} images`} here earlier.]` : '';
@@ -840,7 +842,8 @@ async function send(text, attachments = []) {
           scrollToBottom();
         }
         if (msg.status === 'drawing') {
-          live.start('drawing', '🍎 Neon Apple is creating your image', 'Created with 🍎 Neon Apple');
+          if (msg.edit) live.start('drawing', '🍎 Neon Apple is editing your image', 'Edited with 🍎 Neon Apple');
+          else live.start('drawing', '🍎 Neon Apple is creating your image', 'Created with 🍎 Neon Apple');
         }
         if (msg.image && isImageData(msg.image)) {
           reply.images = [...(reply.images || []), msg.image];

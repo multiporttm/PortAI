@@ -126,6 +126,7 @@ each step.
 - **Create images with 🍎 Neon Apple:** Neon Apple is PortAI's image creator. Ask "Draw a cat
   astronaut", "Generate an image of a castle at sunset" or "Make a logo for my bakery" and Neon
   Apple creates it ("show me pictures of …" finds real photos instead). It runs on the open FLUX.1 schnell model on Cloudflare (zero data retention). Tap an image to enlarge it, or **⤓ Save image** to keep it (on iPhone and iPad this opens the share sheet with Save Image).
+- **Edit images with 🍎 Neon Apple:** attach or paste a picture and ask for a change, like "make this look 3D", "add text that says Grand Opening" or "turn it into a cartoon", and Neon Apple edits it (FLUX.2 klein on Cloudflare). Asking a question about a picture ("what is this?") just describes it instead.
   Limit: 2 images per minute and 8 per day per person.
 - Images are resized in your browser before sending. A small copy is kept in your
   encrypted chat history; nothing is stored on PortAI's servers.
