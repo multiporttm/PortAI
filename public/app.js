@@ -748,6 +748,15 @@ async function send(text, attachments = []) {
   $('#messages').append(node);
   scrollToBottom(true);
 
+  // No new picture attached? Offer the most recent picture in this chat (one PortAI made or
+  // edited, or one the user attached), so "make it look more professional" can edit it.
+  let followUpEdit = null;
+  if (!attachments.length) {
+    const recent = chat.messages.slice(0, -1).slice(-4).reverse().find((m) => !m.error && (m.images || []).some(isImageData));
+    const latest = recent && [...recent.images].reverse().find(isImageData);
+    if (latest) followUpEdit = await shrinkImage(latest, 512, 0.88).catch(() => null);
+  }
+
   const controller = new AbortController();
   state.streaming = controller;
   setStreamingUi(true);
@@ -768,6 +777,7 @@ async function send(text, attachments = []) {
           // New images are sent full size. Images from recent messages are re-sent as small copies,
           // so PortAI still remembers them ("compare it with the first one"); older ones are just mentioned.
           if (m === userMsg && attachments.length) return { role: m.role, content: m.content, images: attachments.map((a) => a.full), editImages: attachments.map((a) => a.small || a.thumb) };
+          if (m === userMsg && followUpEdit) return { role: m.role, content: m.content, editImages: [followUpEdit] };
           const imgs = m.role === 'user' ? (m.images || []).filter(isImageData) : [];
           if (imgs.length && i >= all.length - 8) return { role: m.role, content: m.content, images: imgs.slice(0, 4) };
           const note = imgs.length ? `\n\n[The user attached ${imgs.length === 1 ? 'an image' : `${imgs.length} images`} here earlier.]` : '';
