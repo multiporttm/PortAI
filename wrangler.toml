@@ -49,6 +49,7 @@ PORTAI_SEARCH_CONTACT = ""
 # search.formats in its settings.yml. When set, PortAI searches it first (real Google/Bing/
 # DuckDuckGo results, no API key). Leave empty to skip. Most public instances block apps.
 PORTAI_SEARXNG_URL = "https://search.multiportllc.com"
+PORTAI_UMAMI_URL = "https://umami-pi-lime.vercel.app"
 # The SearXNG key is kept out of this public file: it's read from the PORTAI_SEARXNG_KEY secret, or
 # from the private D1 settings table (name 'searxng_key'). It is sent as the X-PortAI-Key header and a
 # WAF rule on the zone only lets requests with it through.

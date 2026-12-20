@@ -28,8 +28,8 @@ test('the edge middleware strips every IP header before PortAI code runs', async
   assert.notEqual(await again('198.51.100.9'), id);
 });
 
-test('analytics never send a real IP address to Plausible', async () => {
-  const { standInAddress } = await import('../functions/p/[[path]].js');
+test('analytics never send a real IP address to Umami', async () => {
+  const { standInAddress } = await import('../lib/portai-privacy.mjs');
   const a = standInAddress('0123456789abcdef0123456789abcdef');
   assert.match(a, /^2001:db8:(?:[0-9a-f]{4}:){5}[0-9a-f]{4}$/, 'a stand-in in the documentation range');
   assert.equal(a, standInAddress('0123456789abcdef0123456789abcdef'), 'same visitor, same stand-in (unique counts work)');
