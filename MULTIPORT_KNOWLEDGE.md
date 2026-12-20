@@ -225,7 +225,8 @@ each step.
 - **Privacy-friendly analytics:** PortAI counts page visits with Umami, a cookieless, open-source
   analytics tool that Multiport runs itself. It runs through PortAI's own server, so your browser
   never contacts the analytics server, and your IP address is never sent (Umami gets a stand-in code
-  instead, so it can't see your location). It only counts visits: never your chats or anything you type.
+  instead). At most it sees the city of the Cloudflare data center that handled the visit, which is
+  usually near you but never your exact location. It only counts visits: never your chats or anything you type.
 - PortAI's server doesn't log or store your messages. It relays them to the model and
   streams the answer back.
 - **IP addresses are stripped at the edge:** the very first step on Cloudflare's server turns
