@@ -227,6 +227,9 @@ each step.
   never contacts the analytics server, and your IP address is never sent (Umami gets a stand-in code
   instead). At most it sees the city of the Cloudflare data center that handled the visit, which is
   usually near you but never your exact location. It only counts visits: never your chats or anything you type.
+  On a first visit a small "Your privacy choices" popup lets you keep or turn off analytics
+  ("Necessary only"); change it any time with **👤 menu → 📊 Privacy choices**. The choice is saved
+  only in your browser.
 - PortAI's server doesn't log or store your messages. It relays them to the model and
   streams the answer back.
 - **IP addresses are stripped at the edge:** the very first step on Cloudflare's server turns

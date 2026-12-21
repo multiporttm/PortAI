@@ -10,7 +10,7 @@
 
 import { clientId, standInAddress } from '../../lib/portai-privacy.mjs';
 
-const DEFAULT_HOST = 'https://umami-pi-lime.vercel.app';
+const DEFAULT_HOST = 'https://analytics.multiportllc.com';
 
 export async function onRequest({ request, params, env = {}, waitUntil }) {
   const host = String(env.PORTAI_UMAMI_URL || DEFAULT_HOST).replace(/\/+$/, '');
