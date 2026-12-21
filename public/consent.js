@@ -157,64 +157,15 @@
     return btn;
   }
 
-  function buildBanner() {
-    var saved = readConsent();
-    var analyticsDefault = saved ? saved.analytics : true;
-
-    var overlay = document.createElement('div');
-    style(overlay, {
-      position: 'fixed', inset: '0', background: 'rgba(15,23,42,0.6)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px',
-      zIndex: '2147483000',
-      fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif',
-      opacity: reducedMotion ? '1' : '0',
-      transition: reducedMotion ? 'none' : 'opacity 0.2s ease',
-    });
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Cookie and analytics preferences');
-
-    var modal = document.createElement('div');
-    style(modal, {
-      position: 'relative', background: '#0f172a', color: '#fff', borderRadius: '20px',
-      padding: '30px 28px', maxWidth: '420px', width: '100%',
-      boxShadow: '0 30px 80px rgba(0,0,0,0.45)', boxSizing: 'border-box',
-      transform: reducedMotion ? 'none' : 'scale(0.96)',
-      transition: reducedMotion ? 'none' : 'transform 0.2s ease',
-    });
-
-    var closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.setAttribute('aria-label', 'Close');
-    closeBtn.textContent = '\u00D7';
-    style(closeBtn, {
-      position: 'absolute', top: '16px', right: '16px', border: 'none', background: 'none',
-      color: 'rgba(255,255,255,0.5)', fontSize: '20px', lineHeight: '1', cursor: 'pointer', padding: '4px',
-    });
-
-    var heading = document.createElement('h2');
-    heading.textContent = 'Your privacy choices';
-    style(heading, { margin: '0 24px 8px 0', fontSize: '17px', fontWeight: '700', letterSpacing: '-0.01em' });
-
-    var desc = document.createElement('p');
-    desc.textContent = 'We keep this simple: one cookie-free analytics toggle, nothing hidden.';
-    style(desc, { margin: '0 0 4px', fontSize: '13px', lineHeight: '1.5', color: 'rgba(255,255,255,0.7)' });
-
-    var necessaryRow = row('Necessary', 'Required for the site to work. This site sets none right now.', true, true);
-    var analyticsRow = row('Analytics', 'Cookie-free, anonymous page-view counts. On by default — turn off below if you\u2019d rather opt out.', analyticsDefault, false);
-
-    var actions = document.createElement('div');
-    style(actions, { display: 'flex', gap: '10px', marginTop: '20px' });
-    var necessaryBtn = button('Necessary only', false);
-    var acceptBtn = button('Accept all', true);
-    actions.appendChild(necessaryBtn);
-    actions.appendChild(acceptBtn);
-
+  function brandFooter(compact) {
     var footer = document.createElement('div');
     style(footer, {
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px',
-      flexWrap: 'wrap', marginTop: '18px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.1)',
+      flexWrap: 'wrap',
     });
+    if (!compact) {
+      style(footer, { marginTop: '18px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.1)' });
+    }
 
     var brand = document.createElement('a');
     brand.href = 'https://multiportllc.com';
@@ -246,6 +197,72 @@
 
     footer.appendChild(brand);
     footer.appendChild(privacyLink);
+    return footer;
+  }
+
+  function removeExisting() {
+    var bar = document.getElementById('mp-consent-bar');
+    if (bar) bar.remove();
+    var modal = document.querySelector('[role="dialog"][aria-label="Manage cookie and analytics preferences"]');
+    if (modal) modal.remove();
+  }
+
+  /* Step 2: the detailed manage panel, with the actual toggles. Opened from the
+     bar's "Manage cookies" button, or directly via the footer's Cookie preferences
+     link / window.MultiportConsent.open(). */
+  function buildManageModal() {
+    removeExisting();
+    var saved = readConsent();
+    var analyticsDefault = saved ? saved.analytics : true;
+
+    var overlay = document.createElement('div');
+    style(overlay, {
+      position: 'fixed', inset: '0', background: 'rgba(15,23,42,0.6)',
+      display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px',
+      zIndex: '2147483000',
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif',
+      opacity: reducedMotion ? '1' : '0',
+      transition: reducedMotion ? 'none' : 'opacity 0.2s ease',
+    });
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Manage cookie and analytics preferences');
+
+    var modal = document.createElement('div');
+    style(modal, {
+      position: 'relative', background: '#0f172a', color: '#fff', borderRadius: '20px',
+      padding: '30px 28px', maxWidth: '420px', width: '100%',
+      boxShadow: '0 30px 80px rgba(0,0,0,0.45)', boxSizing: 'border-box',
+      transform: reducedMotion ? 'none' : 'scale(0.96)',
+      transition: reducedMotion ? 'none' : 'transform 0.2s ease',
+    });
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Close');
+    closeBtn.textContent = '\u00D7';
+    style(closeBtn, {
+      position: 'absolute', top: '16px', right: '16px', border: 'none', background: 'none',
+      color: 'rgba(255,255,255,0.5)', fontSize: '20px', lineHeight: '1', cursor: 'pointer', padding: '4px',
+    });
+
+    var heading = document.createElement('h2');
+    heading.textContent = 'Manage cookies';
+    style(heading, { margin: '0 24px 8px 0', fontSize: '17px', fontWeight: '700', letterSpacing: '-0.01em' });
+
+    var desc = document.createElement('p');
+    desc.textContent = 'We keep this simple: one cookie-free analytics toggle, nothing hidden.';
+    style(desc, { margin: '0 0 4px', fontSize: '13px', lineHeight: '1.5', color: 'rgba(255,255,255,0.7)' });
+
+    var necessaryRow = row('Necessary', 'Required for the site to work. This site sets none right now.', true, true);
+    var analyticsRow = row('Analytics', 'Cookie-free, anonymous page-view counts. On by default — turn off below if you\u2019d rather opt out.', analyticsDefault, false);
+
+    var actions = document.createElement('div');
+    style(actions, { display: 'flex', gap: '10px', marginTop: '20px' });
+    var necessaryBtn = button('Necessary only', false);
+    var saveBtn = button('Save preferences', true);
+    actions.appendChild(necessaryBtn);
+    actions.appendChild(saveBtn);
 
     modal.appendChild(closeBtn);
     modal.appendChild(heading);
@@ -253,7 +270,7 @@
     modal.appendChild(necessaryRow.el);
     modal.appendChild(analyticsRow.el);
     modal.appendChild(actions);
-    modal.appendChild(footer);
+    modal.appendChild(brandFooter(false));
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
 
@@ -281,17 +298,76 @@
     closeBtn.addEventListener('click', function () { close(analyticsRow.input.checked); });
     document.addEventListener('keydown', onKeydown);
     necessaryBtn.addEventListener('click', function () { close(false); });
-    acceptBtn.addEventListener('click', function () { close(true); });
+    saveBtn.addEventListener('click', function () { close(analyticsRow.input.checked); });
 
-    acceptBtn.focus();
+    saveBtn.focus();
 
     return overlay;
   }
 
+  /* Step 1: the slim bar most visitors see first — "most websites" style, docked
+     to the bottom of the page and not blocking the rest of it. */
+  function buildBar() {
+    removeExisting();
+
+    var bar = document.createElement('div');
+    bar.id = 'mp-consent-bar';
+    style(bar, {
+      position: 'fixed', left: '0', right: '0', bottom: '0', zIndex: '2147483000',
+      background: '#0f172a', color: '#fff', padding: '18px 24px',
+      boxShadow: '0 -8px 30px rgba(0,0,0,0.25)', boxSizing: 'border-box',
+      fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif',
+      display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px',
+      transform: reducedMotion ? 'none' : 'translateY(100%)',
+      transition: reducedMotion ? 'none' : 'transform 0.25s ease',
+    });
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Cookie notice');
+
+    var textWrap = document.createElement('div');
+    style(textWrap, { flex: '1 1 320px', minWidth: '0' });
+    var text = document.createElement('p');
+    text.textContent = 'We use cookie-free analytics to understand site usage, on by default.';
+    style(text, { margin: '0 0 6px', fontSize: '13.5px', lineHeight: '1.5', color: 'rgba(255,255,255,0.85)' });
+    textWrap.appendChild(text);
+    textWrap.appendChild(brandFooter(true));
+
+    var actions = document.createElement('div');
+    style(actions, { display: 'flex', gap: '10px', flexShrink: '0' });
+    var manageBtn = button('Manage cookies', false);
+    manageBtn.style.flex = '0 0 auto';
+    var acceptBtn = button('Accept all', true);
+    acceptBtn.style.flex = '0 0 auto';
+    actions.appendChild(manageBtn);
+    actions.appendChild(acceptBtn);
+
+    bar.appendChild(textWrap);
+    bar.appendChild(actions);
+    document.body.appendChild(bar);
+
+    if (!reducedMotion) {
+      requestAnimationFrame(function () {
+        bar.style.transform = 'translateY(0)';
+      });
+    }
+
+    function dismiss(analytics) {
+      writeConsent(analytics);
+      if (analytics) loadAnalytics();
+      bar.remove();
+    }
+
+    manageBtn.addEventListener('click', function () {
+      bar.remove();
+      buildManageModal();
+    });
+    acceptBtn.addEventListener('click', function () { dismiss(true); });
+
+    return bar;
+  }
+
   function open() {
-    var existing = document.querySelector('[role="dialog"][aria-label="Cookie and analytics preferences"]');
-    if (existing) return existing;
-    return buildBanner();
+    return buildManageModal();
   }
 
   window.MultiportConsent = {
@@ -311,6 +387,6 @@
     if (consent.analytics) loadAnalytics();
   } else {
     loadAnalytics(); /* analytics is on by default until someone opts out */
-    buildBanner();
+    buildBar();
   }
 })();
