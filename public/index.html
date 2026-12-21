@@ -21,8 +21,11 @@
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
-  <!-- Privacy-friendly analytics by Umami, served through PortAI (page views only, no cookies) -->
-  <script defer src="/u/script.js" data-website-id="3b2fc029-3348-4942-a808-13f909591bc5" data-host-url="/u"></script>
+  <!-- Multiport consent popup + privacy-friendly Umami analytics, both served through PortAI
+       (cookie-free, page views only, no IP addresses; visitors can turn analytics off) -->
+  <script src="/consent.js" defer
+    data-analytics-src="/u/script.js"
+    data-analytics-website-id="3b2fc029-3348-4942-a808-13f909591bc5"></script>
 </head>
 <body>
   <!-- Unlock screen (only shown if the user opted into a passphrase) -->
@@ -82,6 +85,7 @@
             <button type="button" id="open-account" class="menu-item" role="menuitem" hidden></button>
             <button type="button" id="open-settings" class="menu-item" role="menuitem">⚙️ Settings &amp; privacy</button>
             <button type="button" id="open-parental" class="menu-item" role="menuitem">🛡️ Parental controls</button>
+            <button type="button" class="menu-item" role="menuitem" data-mp-open-consent>📊 Privacy choices</button>
             <div class="menu-sep" role="separator"></div>
             <a class="menu-item menu-badge" role="menuitem" href="https://alternativeto.net/software/portai/about/" target="_blank" rel="noopener noreferrer"><img data-src="https://alternativeto.net/static/badges/badge-wide-color.svg" alt="PortAI | AlternativeTo" width="203" height="37" referrerpolicy="no-referrer"></a>
           </div>
