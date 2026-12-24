@@ -1,7 +1,7 @@
 # About Multiport
 
 Multiport is an independent software company built and operated by a single developer,
-focused on building simple, privacy-respecting tools with no ads, no trackers, and no
+**Michael Elyan**, the founder and creator of Multiport and PortAI. It is focused on building simple, privacy-respecting tools with no ads, no trackers, and no
 required accounts.
 
 ## Mission
