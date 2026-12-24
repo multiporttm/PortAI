@@ -269,3 +269,12 @@ test('long chats send only the recent history to the model', async () => {
   assert.equal(dropped + messages.length, 30);
   assert.deepEqual(trimHistory(chat.slice(0, 3)).messages.length, 3, 'short chats unchanged in length');
 });
+
+test('questions about who made Multiport skip web search', async () => {
+  const { aboutMultiportOnly } = await import('../lib/portai-core.mjs');
+  const u = (...t) => t.flatMap((c, i) => [{ role: 'user', content: c }, ...(i < t.length - 1 ? [{ role: 'assistant', content: 'ok' }] : [])]);
+  assert.equal(aboutMultiportOnly(u('who made multiport?')), true);
+  assert.equal(aboutMultiportOnly(u('who made multiport?', 'tell me the creator')), true);
+  assert.equal(aboutMultiportOnly(u('best usb-c multiport adapter')), false);
+  assert.equal(aboutMultiportOnly(u('who founded apple')), false);
+});
