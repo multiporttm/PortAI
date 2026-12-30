@@ -207,6 +207,22 @@ Open the 👤 menu (top right) and choose **🔑 API**. There are two tabs:
   Web search, Multiport knowledge and images still work. Pick any PortAI model from the model
   button to switch back to PortAI's free models.
 
+## Search your PortAI chats from Claude (MCP connector)
+PortAI has an MCP server at `https://portai.multiportllc.com/mcp`, so Claude (and other apps that
+support MCP connectors) can search your PortAI chat history when you ask, for example "what did
+PortAI tell me about my Kyoto trip?". In Claude: **Settings → Connectors → Add custom connector**,
+paste `https://portai.multiportllc.com/mcp`, then tap **Connect**. A PortAI page opens: enter your
+passphrase and tap **Allow**. You do this once, not for every search.
+- Claude can only **search and read** chats (tools: search_chats, get_chat, list_recent_chats). It
+  can't change or delete anything and never sees your passphrase.
+- Only chats synced to a PortAI account can be searched, not Ghost chats or chats kept only on one
+  device. The newest 300 chats are searched.
+- Privacy: your browser unlocks the chat key when you tap Allow, and PortAI keeps it only encrypted
+  with Claude's access token. While connected, PortAI decrypts chats only to answer a search, for
+  that one request, and sends the results to Claude (Anthropic). Nothing is stored in plain text.
+- To disconnect, open https://portai.multiportllc.com/connect, enter your passphrase and tap
+  **Disconnect all apps**. Deleting your account also disconnects every app.
+
 ## What PortAI can't do (yet)
 - It can't listen to voice or read documents (like PDFs) you upload. Paste text or a link
   instead.

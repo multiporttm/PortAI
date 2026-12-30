@@ -61,6 +61,20 @@ export async function deriveAccount(passphrase) {
   return { id, auth, key };
 }
 
+/** For connecting an app (like Claude) on /connect: the account login plus the raw chat key. */
+export async function deriveForConnector(passphrase) {
+  const norm = normalizePassphrase(passphrase);
+  const base = await crypto.subtle.importKey('raw', enc.encode(norm), 'PBKDF2', false, ['deriveBits']);
+  const master = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(APP_SALT), iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' }, base, 256);
+  const hkdf = await crypto.subtle.importKey('raw', master, 'HKDF', false, ['deriveBits']);
+  const params = (info) => ({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode(`${APP_SALT}/${info}`) });
+  return {
+    id: toHex(await crypto.subtle.deriveBits(params('id'), hkdf, 256)),
+    auth: toB64url(await crypto.subtle.deriveBits(params('auth'), hkdf, 256)),
+    key: toB64url(await crypto.subtle.deriveBits(params('enc'), hkdf, 256)), // same bytes as the AES key above
+  };
+}
+
 export class AccountError extends Error {
   constructor(message, status) { super(message); this.status = status; }
 }
