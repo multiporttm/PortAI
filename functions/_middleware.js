@@ -7,8 +7,13 @@
 
 import { versionImports } from '../lib/portai-version.mjs';
 import { anonymize } from '../lib/portai-privacy.mjs';
+import { protectedResourceMetadata, authorizationServerMetadata } from '../lib/portai-mcp.mjs';
 
 export async function onRequest({ request, next, env }) {
+  // OAuth discovery for the MCP server (/mcp). Pages Functions can't use a ".well-known" folder.
+  const p = new URL(request.url).pathname;
+  if (p.startsWith('/.well-known/oauth-protected-resource')) return protectedResourceMetadata(request);
+  if (p.startsWith('/.well-known/oauth-authorization-server') || p.startsWith('/.well-known/openid-configuration')) return authorizationServerMetadata(request);
   // Privacy first: strip the visitor's IP address before anything else runs (see lib/portai-privacy.mjs).
   const res = await next(await anonymize(request, env));
   const v = String(env.CF_PAGES_COMMIT_SHA || '').slice(0, 12);

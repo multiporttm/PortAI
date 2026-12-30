@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Connect to PortAI</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/connect.js"></script>
+</head>
+<body class="connect-page">
+  <main class="connect-card">
+    <img src="/icon.svg" alt="" width="56" height="56" class="welcome-logo">
+
+    <!-- An app (like Claude) wants access -->
+    <section id="consent" hidden>
+      <h1><span id="app-name">An app</span> wants to search your PortAI chats</h1>
+      <ul class="connect-list">
+        <li>🔎 It can <strong>search and read</strong> the chats saved in your PortAI account, to answer you with what you discussed before.</li>
+        <li>🚫 It <strong>can't</strong> change, delete or write chats, and it never sees your passphrase.</li>
+        <li>🔐 Your chats stay encrypted. While connected, PortAI unlocks only the chats it searches, only for that request, and sends the results to <span id="app-name-2">the app</span>.</li>
+        <li>👻 Ghost chats and chats kept only on one device can't be searched.</li>
+      </ul>
+      <form id="approve-form" class="account-form" autocomplete="on">
+        <input type="text" name="username" autocomplete="username" value="PortAI account" hidden>
+        <label for="pass">Enter your PortAI passphrase to allow it</label>
+        <input id="pass" type="password" autocomplete="current-password" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" required>
+        <p class="error" id="approve-error" role="alert"></p>
+        <button type="submit" class="btn primary block" id="allow">Allow</button>
+        <button type="button" class="btn ghost block" id="deny">Cancel</button>
+      </form>
+      <p class="muted small">You'll go back to <strong id="redirect-host"></strong>. You can disconnect any time at portai.multiportllc.com/connect.</p>
+    </section>
+
+    <!-- Opened directly: manage connections -->
+    <section id="manage" hidden>
+      <h1>Connected apps</h1>
+      <p class="muted">Apps like Claude can search your PortAI chats once you connect them (in Claude: Settings → Connectors → add <code>https://portai.multiportllc.com/mcp</code>). To stop every app from searching your chats, enter your passphrase.</p>
+      <form id="disconnect-form" class="account-form">
+        <input type="text" name="username" autocomplete="username" value="PortAI account" hidden>
+        <input id="pass2" type="password" autocomplete="current-password" placeholder="Your PortAI passphrase" aria-label="Your PortAI passphrase" required>
+        <p class="error" id="disconnect-error" role="alert"></p>
+        <button type="submit" class="btn danger block">Disconnect all apps</button>
+      </form>
+      <p class="muted small"><a href="/">← Back to PortAI</a></p>
+    </section>
+
+    <p id="fatal" class="error" hidden></p>
+  </main>
+</body>
+</html>
