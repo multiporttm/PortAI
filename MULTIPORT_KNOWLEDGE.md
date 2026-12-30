@@ -236,7 +236,7 @@ each step.
   your IP address into a one-way scrambled code and deletes every IP header, before any other
   PortAI code runs. Chat, search, link reading and accounts never see your IP. The code is only
   used to count messages for rate limits and is deleted after its one-minute or one-day window.
-- The Plus Jakarta Sans font and all code are served from PortAI itself, so no outside service sees
+- The LandUI Pro font (made by Multiport) and all code are served from PortAI itself, so no outside service sees
   your visit.
 - One exception: opening the 👤 account menu loads AlternativeTo's "PortAI | AlternativeTo" badge
   image from alternativeto.net (without saying which page you came from). Visitors who never open
