@@ -134,6 +134,7 @@ async function loadConfig() {
     state.models = cfg.models || [];
     state.accounts = !!cfg.accounts;
     state.searchAvailable = !!cfg.search;
+    state.providers = cfg.providers || [];
     state.version ||= cfg.version;
   } catch {
     state.models = [];
@@ -182,6 +183,13 @@ function modelSubtitle(m) {
 function syncModelButton() {
   const m = state.models.find((x) => x.id === $('#model-select').value) || state.models[0];
   if (!m) return;
+  if (ownKeyActive()) {
+    const p = state.providers?.find((x) => x.id === state.ownKey.provider);
+    $('#model-button .mp-label').textContent = '🔑 Your key';
+    $('#model-button .mp-base').textContent = `${p?.name || state.ownKey.provider} · ${state.ownKey.model}`;
+    $('#model-button').setAttribute('aria-label', `Model: your own ${p?.name || ''} key, ${state.ownKey.model}`);
+    return;
+  }
   $('#model-button .mp-label').textContent = m.label;
   $('#model-button .mp-base').textContent = m.base || '';
   $('#model-button').setAttribute('aria-label', `Model: ${m.label} (${m.base || m.id})`);
@@ -212,6 +220,10 @@ function renderModelMenu() {
 }
 
 function chooseModel(id) {
+  if (ownKeyActive()) { // picking a PortAI model switches back from "your own key"
+    state.ownKey.on = false;
+    try { localStorage.setItem(OWN_KEY, JSON.stringify(state.ownKey)); } catch { /* private mode */ }
+  }
   const sel = $('#model-select');
   sel.value = id;
   sel.dispatchEvent(new Event('change'));
@@ -773,6 +785,7 @@ async function send(text, attachments = []) {
         temperature: state.settings.temperature,
         search: state.searchAvailable && state.settings.webSearch !== 'off' && !parentalBlocks('search') ? 'auto' : false,
         kids: parentalOn() ? { images: !parentalBlocks('images'), photos: !parentalBlocks('photos') } : undefined,
+        byok: ownKeyActive() ? { provider: state.ownKey.provider, key: state.ownKey.key, model: state.ownKey.model } : undefined,
         messages: chat.messages.filter((m) => !m.error).map((m, i, all) => {
           // New images are sent full size. Images from recent messages are re-sent as small copies,
           // so PortAI still remembers them ("compare it with the first one"); older ones are just mentioned.
@@ -1411,3 +1424,122 @@ window.addEventListener('focus', checkForUpdate);
 setInterval(checkForUpdate, 10 * 60_000);
 
 boot();
+
+// ---------------------------------------------------------------------------
+// 🔑 API: PortAI API keys (for developers) and "use your own key"
+// ---------------------------------------------------------------------------
+
+const API_KEY = 'portai.apikey';
+const OWN_KEY = 'portai.ownkey';
+const loadJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
+state.ownKey = loadJson(OWN_KEY);
+function ownKeyActive() { return !!(state.ownKey?.on && state.ownKey.key && state.ownKey.provider); }
+function apiKey() { try { return localStorage.getItem(API_KEY) || ''; } catch { return ''; } }
+
+function apiExample(lang, key) {
+  const k = key || 'YOUR_API_KEY';
+  const model = (state.models[0]?.label || 'Regular').toLowerCase().replace(/\s+/g, '-');
+  const base = `${location.origin}/v1`;
+  if (lang === 'python') return `# pip install openai
+from openai import OpenAI
+
+client = OpenAI(base_url="${base}", api_key="${k}")
+
+reply = client.chat.completions.create(
+    model="${model}",
+    messages=[{"role": "user", "content": "Hello, PortAI!"}],
+)
+print(reply.choices[0].message.content)`;
+  if (lang === 'js') return `const res = await fetch("${base}/chat/completions", {
+  method: "POST",
+  headers: {
+    "Authorization": "Bearer ${k}",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    model: "${model}",
+    messages: [{ role: "user", content: "Hello, PortAI!" }],
+  }),
+});
+const data = await res.json();
+console.log(data.choices[0].message.content);`;
+  return `curl ${base}/chat/completions \\
+  -H "Authorization: Bearer ${k}" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model": "${model}", "messages": [{"role": "user", "content": "Hello, PortAI!"}]}'`;
+}
+
+let apiLang = 'curl';
+function renderApi() {
+  const key = apiKey();
+  $('#api-nokey').hidden = !!key;
+  $('#api-haskey').hidden = !key;
+  $('#api-key').value = key;
+  $('#api-key').type = 'password';
+  $('#api-show').textContent = 'Show';
+  $('#api-code').textContent = apiExample(apiLang, key);
+  $('#api-code-lang').textContent = { curl: 'curl', python: 'Python', js: 'JavaScript' }[apiLang];
+  $('#api-models').textContent = state.models.map((m) => m.label.toLowerCase().replace(/\s+/g, '-')).join(', ');
+  document.querySelectorAll('#api [data-code]').forEach((b) => { b.classList.toggle('active', b.dataset.code === apiLang); b.setAttribute('aria-selected', String(b.dataset.code === apiLang)); });
+  // Your own key
+  const sel = $('#own-provider');
+  if (!sel.options.length) sel.replaceChildren(...(state.providers || []).map((p) => new Option(p.name, p.id)));
+  const own = state.ownKey || {};
+  sel.value = own.provider || sel.options[0]?.value || '';
+  $('#own-key').value = own.key || '';
+  $('#own-model').value = own.model || (state.providers || []).find((p) => p.id === sel.value)?.model || '';
+  $('#own-on').checked = !!own.on;
+  $('#own-remove').hidden = !own.key;
+  $('#own-error').textContent = '';
+  $('#api-error').textContent = '';
+}
+function apiTab(name) {
+  document.querySelectorAll('#api [data-api-tab]').forEach((b) => { b.classList.toggle('active', b.dataset.apiTab === name); b.setAttribute('aria-selected', String(b.dataset.apiTab === name)); });
+  $('#api-portai').hidden = name !== 'portai';
+  $('#api-own').hidden = name !== 'own';
+}
+
+$('#open-api').addEventListener('click', () => { closeSidebar(); renderApi(); apiTab(ownKeyActive() ? 'own' : 'portai'); $('#api').showModal(); });
+$('#api-close').addEventListener('click', () => $('#api').close());
+document.querySelectorAll('#api [data-api-tab]').forEach((b) => b.addEventListener('click', () => apiTab(b.dataset.apiTab)));
+document.querySelectorAll('#api [data-code]').forEach((b) => b.addEventListener('click', () => { apiLang = b.dataset.code; renderApi(); }));
+$('#api-code-copy').addEventListener('click', (e) => copyText($('#api-code').textContent, e.currentTarget));
+$('#api-copy').addEventListener('click', (e) => copyText(apiKey(), e.currentTarget));
+$('#api-show').addEventListener('click', () => { const i = $('#api-key'); i.type = i.type === 'password' ? 'text' : 'password'; $('#api-show').textContent = i.type === 'password' ? 'Show' : 'Hide'; });
+$('#api-create').addEventListener('click', async () => {
+  $('#api-error').textContent = '';
+  try {
+    const res = await fetch('/api/keys', { method: 'POST', credentials: 'same-origin', cache: 'no-store' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.key) throw new Error(data.error || 'Could not create a key. Please try again.');
+    localStorage.setItem(API_KEY, data.key);
+    renderApi();
+    $('#api-key').type = 'text';
+    $('#api-show').textContent = 'Hide';
+  } catch (e) { $('#api-error').textContent = e.message; }
+});
+$('#api-revoke').addEventListener('click', async () => {
+  if (!confirm('Delete this API key? Apps using it will stop working.')) return;
+  try {
+    await fetch('/api/keys', { method: 'DELETE', headers: { Authorization: `Bearer ${apiKey()}` }, cache: 'no-store' });
+  } catch { /* still forget it here */ }
+  localStorage.removeItem(API_KEY);
+  renderApi();
+});
+$('#own-provider').addEventListener('change', (e) => { $('#own-model').value = (state.providers || []).find((p) => p.id === e.target.value)?.model || ''; });
+$('#own-save').addEventListener('click', () => {
+  const key = $('#own-key').value.trim();
+  const model = $('#own-model').value.trim();
+  if ($('#own-on').checked && key.length < 8) { $('#own-error').textContent = 'Paste your API key first.'; return; }
+  if (model && !/^[\w.:/@+-]{1,120}$/.test(model)) { $('#own-error').textContent = 'That model name does not look right.'; return; }
+  state.ownKey = { on: $('#own-on').checked && !!key, provider: $('#own-provider').value, key, model: model || (state.providers || []).find((p) => p.id === $('#own-provider').value)?.model };
+  try { localStorage.setItem(OWN_KEY, JSON.stringify(state.ownKey)); } catch { /* private mode */ }
+  syncModelButton();
+  $('#api').close();
+});
+$('#own-remove').addEventListener('click', () => {
+  state.ownKey = null;
+  try { localStorage.removeItem(OWN_KEY); } catch { /* ignore */ }
+  syncModelButton();
+  renderApi();
+});

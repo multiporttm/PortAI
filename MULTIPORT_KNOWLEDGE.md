@@ -188,6 +188,25 @@ each step.
   **Add to Home screen**.
 - **Computer (Chrome / Edge)**: click the install icon in the address bar.
 
+## PortAI API and using your own key
+Open the 👤 menu (top right) and choose **🔑 API**. There are two tabs:
+- **PortAI API** (for developers): tap **Create an API key** to get a free key (it starts with
+  `pai_`). The API works like OpenAI's: base URL `https://portai.multiportllc.com/v1`, endpoints
+  `POST /v1/chat/completions` (with `"stream": true` for streaming) and `GET /v1/models`. Model
+  names are PortAI's: regular, lite, mini, mini+, balanced, coder and pro. The OpenAI libraries for
+  Python and JavaScript work by changing the base URL. Ready-to-copy curl, Python and JavaScript
+  code is shown under the key. Add `"portai_search": "auto"` to let PortAI search the web. Each key
+  has the same free daily limits as the website, and up to 5 keys can be made a day. The key is
+  saved only in that browser; PortAI stores only a scrambled fingerprint (SHA-256) of it, so copy
+  it somewhere safe. **Delete this key** turns it off.
+- **Use your own key**: chat in PortAI using your own AI account at OpenAI, Anthropic (Claude),
+  Google Gemini, Groq, Mistral, OpenRouter, DeepSeek or xAI (Grok). Pick the provider, paste your
+  API key, choose a model, tick **Use my own key for chats** and tap **Save**. The model button
+  then shows "🔑 Your key". The key stays in your browser; PortAI's server passes it to that
+  provider for each message without storing or logging it, and the provider bills your account.
+  Web search, Multiport knowledge and images still work. Pick any PortAI model from the model
+  button to switch back to PortAI's free models.
+
 ## What PortAI can't do (yet)
 - It can't listen to voice or read documents (like PDFs) you upload. Paste text or a link
   instead.
