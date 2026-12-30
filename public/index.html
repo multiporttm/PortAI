@@ -84,6 +84,7 @@
           <div id="user-dropdown" class="menu" role="menu" hidden>
             <button type="button" id="open-account" class="menu-item" role="menuitem" hidden></button>
             <button type="button" id="open-settings" class="menu-item" role="menuitem">⚙️ Settings &amp; privacy</button>
+            <button type="button" id="open-api" class="menu-item" role="menuitem">🔑 API</button>
             <button type="button" id="open-parental" class="menu-item" role="menuitem">🛡️ Parental controls</button>
             <button type="button" class="menu-item" role="menuitem" data-mp-open-consent>📊 Privacy choices</button>
             <div class="menu-sep" role="separator"></div>
@@ -176,6 +177,65 @@
     </form>
   </dialog>
   <!-- Account: sign in / create / manage -->
+  <!-- API: PortAI API keys for developers, and "use your own key" -->
+  <dialog id="api" class="dialog">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2>🔑 API</h2>
+        <button type="button" class="icon-btn" id="api-close" aria-label="Close">✕</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab active" data-api-tab="portai" aria-selected="true">PortAI API</button>
+        <button type="button" role="tab" class="tab" data-api-tab="own" aria-selected="false">Use your own key</button>
+      </div>
+
+      <section id="api-portai" class="account-form">
+        <p class="muted">Use PortAI's free models from your own apps and code. The API works like OpenAI's, so most AI libraries work by changing the base URL. Each key has the same free daily limits as the website.</p>
+        <div id="api-nokey">
+          <button type="button" id="api-create" class="btn primary block">Create an API key</button>
+        </div>
+        <div id="api-haskey" hidden>
+          <label for="api-key">Your API key</label>
+          <div class="passphrase-box">
+            <input id="api-key" type="password" readonly spellcheck="false" aria-label="Your PortAI API key">
+            <button type="button" class="btn ghost" id="api-show">Show</button>
+            <button type="button" class="btn ghost" id="api-copy">Copy</button>
+          </div>
+          <p class="muted small">Keep it secret, like a password. It's saved only in this browser; PortAI stores a scrambled fingerprint of it, not the key.</p>
+          <button type="button" id="api-revoke" class="btn danger block">Delete this key</button>
+        </div>
+        <p class="error" id="api-error" role="alert"></p>
+        <label>Code</label>
+        <div class="tabs code-tabs" role="tablist">
+          <button type="button" role="tab" class="tab active" data-code="curl" aria-selected="true">curl</button>
+          <button type="button" role="tab" class="tab" data-code="python" aria-selected="false">Python</button>
+          <button type="button" role="tab" class="tab" data-code="js" aria-selected="false">JavaScript</button>
+        </div>
+        <div class="code-block api-code">
+          <div class="code-head"><span id="api-code-lang">curl</span><button type="button" class="copy-code" id="api-code-copy">Copy</button></div>
+          <pre><code id="api-code"></code></pre>
+        </div>
+        <p class="muted small">Base URL <code>https://portai.multiportllc.com/v1</code>. Models: <span id="api-models"></span>. Add <code>"portai_search": "auto"</code> to let PortAI search the web when needed.</p>
+      </section>
+
+      <section id="api-own" class="account-form" hidden>
+        <p class="muted">Chat with a model from your own AI account (OpenAI, Claude, Gemini and more). Your key is saved only in this browser, and PortAI's server passes it to that provider for each message without storing or logging it. Usage is billed to your account there.</p>
+        <label class="check"><input type="checkbox" id="own-on"> Use my own key for chats</label>
+        <label for="own-provider">Provider</label>
+        <select id="own-provider"></select>
+        <label for="own-key">API key</label>
+        <input id="own-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key">
+        <label for="own-model">Model</label>
+        <input id="own-model" type="text" autocomplete="off" spellcheck="false">
+        <p class="error" id="own-error" role="alert"></p>
+        <div class="row">
+          <button type="button" id="own-save" class="btn primary">Save</button>
+          <button type="button" id="own-remove" class="btn ghost">Remove key</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
   <dialog id="parental" class="dialog">
     <div class="dialog-body">
       <div class="dialog-head">

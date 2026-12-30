@@ -527,3 +527,11 @@ body.resizing *, body.resizing *::before, body.resizing *::after { transition: n
 a.menu-item { text-decoration: none; display: block; }
 .menu-badge { padding: 8px 12px; }
 .menu-badge img { display: block; width: 203px; height: auto; max-width: 100%; }
+
+/* 🔑 API dialog */
+#api .account-form select { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); }
+#api .code-tabs { margin: 0; }
+#api .api-code { margin: 0; }
+#api .api-code pre { max-height: 260px; font-size: 12.5px; }
+#api code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+#api .small code { background: var(--bg); padding: 1px 5px; border-radius: 5px; }
