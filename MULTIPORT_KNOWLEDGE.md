@@ -188,9 +188,9 @@ each step.
   **Add to Home screen**.
 - **Computer (Chrome / Edge)**: click the install icon in the address bar.
 
-## PortAI API and using your own key
+## OpenEnd API (PortAI's developer API) and using your own key
 Open the 👤 menu (top right) and choose **🔑 API**. There are two tabs:
-- **PortAI API** (for developers): tap **Create an API key** to get a free key (it starts with
+- **OpenEnd API** (for developers): tap **Create an API key** to get a free key (it starts with
   `pai_`). The API works like OpenAI's: base URL `https://portai.multiportllc.com/v1`, endpoints
   `POST /v1/chat/completions` (with `"stream": true` for streaming) and `GET /v1/models`. Model
   names are PortAI's: regular, lite, mini, mini+, balanced, coder and pro. The OpenAI libraries for

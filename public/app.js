@@ -1426,7 +1426,7 @@ setInterval(checkForUpdate, 10 * 60_000);
 boot();
 
 // ---------------------------------------------------------------------------
-// 🔑 API: PortAI API keys (for developers) and "use your own key"
+// 🔑 API: OpenEnd API keys (for developers) and "use your own key"
 // ---------------------------------------------------------------------------
 
 const API_KEY = 'portai.apikey';
