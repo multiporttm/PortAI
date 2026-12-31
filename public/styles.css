@@ -544,3 +544,8 @@ a.menu-item { text-decoration: none; display: block; }
 .connect-list { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
 .connect-card code { background: var(--bg); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; word-break: break-all; }
 .connect-card .btn.block { width: 100%; }
+.doc-card { max-width: 640px; }
+.doc-card h1 { margin-bottom: 0; }
+.doc-card h2 { font-size: 16px; margin: 8px 0 0; }
+.doc-card p, .doc-card ul, .doc-card ol { margin: 0; line-height: 1.6; }
+.doc-card ul, .doc-card ol { padding-left: 22px; }
