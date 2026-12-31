@@ -1,7 +1,7 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 /* Inter (from Multiport Fonts, cdn.multiportllc.com; SIL Open Font License, see /fonts/Inter-LICENSE.txt) for text, and
-   Space Grotesk (SIL Open Font License, see /fonts/SpaceGrotesk-LICENSE.txt) for the "portai" wordmark. Self-hosted so no
+   Space Grotesk (SIL Open Font License, see /fonts/SpaceGrotesk-LICENSE.txt) for the "PortAI" wordmark. Self-hosted so no
    third party sees visitors; English (Latin) subset of Inter. */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-latin-wght.woff2) format('woff2'); }
 @font-face { font-family: "Inter"; font-style: italic; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-italic-latin-wght.woff2) format('woff2'); }
