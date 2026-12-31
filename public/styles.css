@@ -1,13 +1,11 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-/* Space Grotesk (from Multiport Fonts, cdn.multiportllc.com; SIL Open Font License, see /fonts/SpaceGrotesk-LICENSE.txt), self-hosted so no third party sees visitors. */
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url(/fonts/space-grotesk-variable.woff2) format('woff2-variations'), url(/fonts/space-grotesk-variable.woff2) format('woff2');
-}
+/* Inter (from Multiport Fonts, cdn.multiportllc.com; SIL Open Font License, see /fonts/Inter-LICENSE.txt) for text, and
+   Space Grotesk (SIL Open Font License, see /fonts/SpaceGrotesk-LICENSE.txt) for the "portai" wordmark. Self-hosted so no
+   third party sees visitors; English (Latin) subset of Inter. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-latin-wght.woff2) format('woff2'); }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 100 900; font-display: swap; src: url(/fonts/inter-italic-latin-wght.woff2) format('woff2'); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url(/fonts/space-grotesk-variable.woff2) format('woff2'); }
 
 :root {
   --bg: #f7f7fb;
@@ -46,7 +44,7 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
-  font: 15.5px/1.55 "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 15.5px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-optical-sizing: auto;
   background: var(--bg); color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -549,3 +547,5 @@ a.menu-item { text-decoration: none; display: block; }
 .doc-card h2 { font-size: 16px; margin: 8px 0 0; }
 .doc-card p, .doc-card ul, .doc-card ol { margin: 0; line-height: 1.6; }
 .doc-card ul, .doc-card ol { padding-left: 22px; }
+
+.wordmark { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
