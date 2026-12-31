@@ -152,14 +152,14 @@ function syncWebToggle() {
   if (parentalBlocks('search')) {
     btn.setAttribute('aria-pressed', 'false');
     btn.disabled = true;
-    btn.textContent = '🌐 Web search';
+    btn.textContent = 'Web search';
     btn.title = 'Web search is turned off by parental controls.';
     return;
   }
   btn.disabled = false;
   const on = state.settings.webSearch !== 'off';
   btn.setAttribute('aria-pressed', String(on));
-  btn.textContent = '🌐 Web search';
+  btn.textContent = 'Web search';
   btn.title = on
     ? 'Web search: Auto. PortAI searches the web when a question needs up-to-date info. Only the search query is sent. Tap to turn off.'
     : 'Web search: Off. PortAI only uses what its models know. Tap to turn on.';
@@ -185,7 +185,7 @@ function syncModelButton() {
   if (!m) return;
   if (ownKeyActive()) {
     const p = state.providers?.find((x) => x.id === state.ownKey.provider);
-    $('#model-button .mp-label').textContent = '🔑 Your key';
+    $('#model-button .mp-label').textContent = 'Your key';
     $('#model-button .mp-base').textContent = `${p?.name || state.ownKey.provider} · ${state.ownKey.model}`;
     $('#model-button').setAttribute('aria-label', `Model: your own ${p?.name || ''} key, ${state.ownKey.model}`);
     return;
@@ -351,7 +351,7 @@ async function renameChat(id) {
   const chat = state.chats.find((c) => c.id === id);
   if (!chat) return;
   const title = prompt('Rename conversation', chat.title);
-  if (title && title.trim()) { chat.title = title.trim().slice(0, 120); await persist(chat); }
+  if (title && title.trim()) { chat.title = title.trim().slice(0, 120); delete chat.titleAuto; await persist(chat); }
 }
 
 function groupLabel(ts) {
@@ -400,7 +400,7 @@ function renderChatList() {
     const del = document.createElement('button');
     del.className = 'icon-btn small';
     del.setAttribute('aria-label', 'Delete');
-    del.textContent = '🗑';
+    del.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     del.addEventListener('click', () => deleteChat(chat.id));
     row.append(btn, ren, del);
     nav.append(row);
@@ -741,7 +741,10 @@ async function send(text, attachments = []) {
   const userMsg = { role: 'user', content: text };
   if (attachments.length) userMsg.images = attachments.map((a) => a.thumb);
   chat.messages.push(userMsg);
-  if (chat.messages.length === 1) chat.title = (text.trim() ? text : '🖼️ Image').replace(/\s+/g, ' ').slice(0, 60);
+  if (chat.messages.length === 1) {
+    chat.title = (text.trim() ? text : 'Image').replace(/\s+/g, ' ').slice(0, 60);
+    if (text.trim()) chat.titleAuto = true; // PortAI replaces it with a short summarized title
+  }
   $('#welcome').hidden = true;
   $('#messages').append(messageNode(userMsg));
   await persist(chat);
@@ -785,6 +788,7 @@ async function send(text, attachments = []) {
         temperature: state.settings.temperature,
         search: state.searchAvailable && state.settings.webSearch !== 'off' && !parentalBlocks('search') ? 'auto' : false,
         kids: parentalOn() ? { images: !parentalBlocks('images'), photos: !parentalBlocks('photos') } : undefined,
+        title: chat.titleAuto && chat.messages.filter((m) => m.role === 'user').length === 1 ? true : undefined,
         byok: ownKeyActive() ? { provider: state.ownKey.provider, key: state.ownKey.key, model: state.ownKey.model } : undefined,
         messages: chat.messages.filter((m) => !m.error).map((m, i, all) => {
           // New images are sent full size. Images from recent messages are re-sent as small copies,
@@ -825,6 +829,7 @@ async function send(text, attachments = []) {
         let msg;
         try { msg = JSON.parse(data); } catch { continue; }
         if (msg.error) throw Object.assign(new Error(friendlyError({ message: msg.error })), { friendly: true });
+        if (msg.title && chat.titleAuto) { chat.title = String(msg.title).slice(0, 60); delete chat.titleAuto; renderChatList(); continue; }
         if (msg.status === 'reading') {
           live.start('reading', `Extracting page content from ${msg.host}`, `Read ${msg.host}`);
         }
@@ -865,8 +870,8 @@ async function send(text, attachments = []) {
           scrollToBottom();
         }
         if (msg.status === 'drawing') {
-          if (msg.edit) live.start('drawing', '🍎 Neon Apple is editing your image', 'Edited with 🍎 Neon Apple');
-          else live.start('drawing', '🍎 Neon Apple is creating your image', 'Created with 🍎 Neon Apple');
+          if (msg.edit) live.start('drawing', 'Neon Apple is editing your image', 'Edited with Neon Apple');
+          else live.start('drawing', 'Neon Apple is creating your image', 'Created with Neon Apple');
         }
         if (msg.image && isImageData(msg.image)) {
           reply.images = [...(reply.images || []), msg.image];
@@ -908,7 +913,7 @@ async function send(text, attachments = []) {
     } else {
       outcome = 'error';
       reply.error = !reply.content;
-      reply.content = (reply.content ? reply.content + '\n\n' : '') + `⚠️ ${err.friendly ? err.message : friendlyError({ status: err instanceof TypeError ? 0 : undefined, message: err.message })}`;
+      reply.content = (reply.content ? reply.content + '\n\n' : '') + `${err.friendly ? err.message : friendlyError({ status: err instanceof TypeError ? 0 : undefined, message: err.message })}`;
     }
   } finally {
     // Keep a smaller copy of created images in the (encrypted) chat history.
@@ -1022,13 +1027,13 @@ $('#open-settings').addEventListener('click', () => {
   $('#temp-out').textContent = state.settings.temperature;
   $('#theme-select').value = state.settings.theme;
   $('#vault-mode').textContent = state.session
-    ? '☁️ Signed in: your chats are end-to-end encrypted and synced across your devices.'
+    ? 'Signed in: your chats are end-to-end encrypted and synced across your devices.'
     : vault.mode === 'passphrase'
-      ? '🔐 Your chat history is protected by your passphrase on this device.'
-      : '🔑 Your chat history is saved only on this device, encrypted automatically.';
+      ? 'Your chat history is protected by your passphrase on this device.'
+      : 'Your chat history is saved only on this device, encrypted automatically.';
   $('#lock-now').hidden = vault.mode !== 'passphrase';
   $('#settings-account').hidden = !state.accounts;
-  $('#settings-account').textContent = state.session ? '👤 Manage account' : '👤 Sign in or create an account to sync chats';
+  $('#settings-account').textContent = state.session ? 'Manage account' : 'Sign in or create an account to sync chats';
   $('#settings').showModal();
 });
 $('#temperature').addEventListener('input', (e) => {
@@ -1182,7 +1187,7 @@ $('#parental-setup').addEventListener('submit', async (e) => {
   saveParental();
   applyParental();
   $('#parental').close();
-  toast('🛡️ Parental controls are on.');
+  toast('Parental controls are on.');
 });
 
 $('#parental-unlock').addEventListener('submit', async (e) => {
@@ -1242,11 +1247,11 @@ function toast(message) {
 function updateAccountUi() {
   const btn = $('#open-account');
   btn.hidden = !state.accounts;
-  btn.textContent = state.session ? '☁️ Account · synced' : '👤 Sign in to sync chats';
+  btn.textContent = state.session ? 'Account · synced' : 'Sign in to sync chats';
   $('.user-dot').hidden = !state.session && !parentalOn();
   $('#account-signed-in').hidden = !state.session;
   $('#account-signed-out').hidden = !!state.session;
-  $('.privacy-badge').textContent = parentalOn() ? '🛡️ Parental controls on' : state.session ? '🔒 End-to-end encrypted sync' : '🔒 Private · No ads · No tracking';
+  $('.privacy-badge').textContent = parentalOn() ? 'Parental controls on' : state.session ? 'End-to-end encrypted sync' : 'Private · No ads · No tracking';
   updateSyncStatus();
 }
 
@@ -1254,9 +1259,9 @@ function updateSyncStatus() {
   const el = $('#sync-status');
   if (!el) return;
   el.textContent = state.unsynced.size
-    ? `⚠️ ${state.unsynced.size} chat(s) waiting to sync. PortAI will keep retrying.`
+    ? `${state.unsynced.size} chat(s) waiting to sync. PortAI will keep retrying.`
     : `${state.chats.length} chat(s) synced.`;
-  if (state.session) $('#open-account').textContent = state.unsynced.size ? '☁️ Account · syncing…' : '☁️ Account · synced';
+  if (state.session) $('#open-account').textContent = state.unsynced.size ? 'Account · syncing…' : 'Account · synced';
 }
 
 function openAccount() {
@@ -1414,7 +1419,7 @@ function showUpdateToast() {
   btn.id = 'update-toast';
   btn.type = 'button';
   btn.className = 'update-toast';
-  btn.textContent = '✨ New version of PortAI available · Tap to reload';
+  btn.textContent = 'New version of PortAI available · Tap to reload';
   btn.addEventListener('click', () => location.reload());
   document.body.append(btn);
 }
@@ -1426,7 +1431,7 @@ setInterval(checkForUpdate, 10 * 60_000);
 boot();
 
 // ---------------------------------------------------------------------------
-// 🔑 API: OpenEnd API keys (for developers) and "use your own key"
+// API: OpenEnd API keys (for developers) and "use your own key"
 // ---------------------------------------------------------------------------
 
 const API_KEY = 'portai.apikey';

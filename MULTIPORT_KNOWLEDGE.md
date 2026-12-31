@@ -59,7 +59,7 @@ licensed under the Mozilla Public License 2.0 (MPL-2.0).
 ## What PortAI is
 - **Yes, PortAI is listed on AlternativeTo:** https://alternativeto.net/software/portai/about/
   (as a free, privacy-focused alternative to ChatGPT, Lumo, Duck.ai and others). The account
-  menu (👤, top right) shows the AlternativeTo badge.
+  menu (top right) shows the AlternativeTo badge.
 PortAI (portai.multiportllc.com) is Multiport's free AI chatbot. It has no ads, no tracking
 and no required account. It runs on open-source AI models hosted by Cloudflare with zero
 data retention, so prompts and replies are not stored by the model host or used for training.
@@ -83,7 +83,7 @@ is needed.
   ask "Make me an HTML page for my bakery" and tap **⤓ Download .html** above the code to save
   it. Other models will ask you to switch to Coder for HTML files. Limits per person: 4 messages per minute, daily limit 15 messages.
 - **Pro** (gpt-oss-120b): the largest model, for harder questions and reasoning. Limits per person: 4 messages per minute, daily limit 15 messages.
-- **🍎 Neon Apple** (FLUX.1 schnell): PortAI's image creator. It isn't picked from the menu: just ask
+- **Neon Apple** (FLUX.1 schnell): PortAI's image creator. It isn't picked from the menu: just ask
   PortAI to draw or create an image. Limits per person: 2 images per minute, 8 per day.
 - On top of the per-model limits, each person can send up to 15 messages per minute and
   100 per day across all models. Limits are small so PortAI stays free and fair for everyone.
@@ -102,7 +102,7 @@ each step.
   products or companies), PortAI searches the web by itself before answering. No button
   press is needed.
 - The sources used are shown as links under the answer.
-- The 🌐 Web search button in the message box switches between **Auto** (default) and **Off**.
+- The Web search button in the message box switches between **Auto** (default) and **Off**.
 - Only a short search query is sent to the search provider. Your IP address, cookies and
   chat history are never sent. The free search uses DuckDuckGo, Wikipedia and news
   sources (Hacker News, GDELT), and reads the top news pages for details.
@@ -114,7 +114,7 @@ each step.
   still answers, just without searching.
 
 ## Images: show PortAI a picture, or ask it to create one
-- **Look at images:** tap **🖼️ Image** in the message box (or paste a screenshot, or drag
+- **Look at images:** tap **Image** in the message box (or paste a screenshot, or drag
   and drop a picture) and ask about it: "What's wrong in this screenshot?", "What plant is
   this?", "Read the text in this photo". Up to 4 images per message. **Regular** (Gemma 4) and
   **Balanced** (Mistral Small 3.1) can see images; if another model is selected, PortAI uses
@@ -123,10 +123,10 @@ each step.
   night" or "What does a capybara look like?" and PortAI finds real, openly licensed photos
   (Openverse and Wikimedia Commons). PortAI's server fetches them, so photo sites never see your
   IP address. The links under the photos show each one's source and license.
-- **Create images with 🍎 Neon Apple:** Neon Apple is PortAI's image creator. Ask "Draw a cat
+- **Create images with Neon Apple:** Neon Apple is PortAI's image creator. Ask "Draw a cat
   astronaut", "Generate an image of a castle at sunset" or "Make a logo for my bakery" and Neon
   Apple creates it ("show me pictures of …" finds real photos instead). It runs on the open FLUX.1 schnell model on Cloudflare (zero data retention). Tap an image to enlarge it, or **⤓ Save image** to keep it (on iPhone and iPad this opens the share sheet with Save Image).
-- **Edit images with 🍎 Neon Apple:** attach or paste a picture and ask for a change, like "make this look 3D", "add text that says Grand Opening" or "turn it into a cartoon", and Neon Apple edits it (FLUX.2 klein on Cloudflare). Asking a question about a picture ("what is this?") just describes it instead.
+- **Edit images with Neon Apple:** attach or paste a picture and ask for a change, like "make this look 3D", "add text that says Grand Opening" or "turn it into a cartoon", and Neon Apple edits it (FLUX.2 klein on Cloudflare). Asking a question about a picture ("what is this?") just describes it instead.
   Limit: 2 images per minute and 8 per day per person.
 - Images are resized in your browser before sending. A small copy is kept in your
   encrypted chat history; nothing is stored on PortAI's servers.
@@ -141,15 +141,15 @@ each step.
 ## Chat history and Ghost mode
 - Chats are saved only in your browser, encrypted automatically (AES-256-GCM). They are
   not stored on Multiport's servers unless you choose to sync them with an account.
-- **Ghost mode** (👻 button): chats in Ghost mode are never saved anywhere, not even
+- **Ghost mode** (the Ghost button at the top right): chats in Ghost mode are never saved anywhere, not even
   encrypted, and disappear when you leave them.
-- Rename or delete a chat with the ✎ and 🗑 buttons next to it in the sidebar.
-- **Settings & privacy** (in the 👤 menu at the top right) has: a creativity slider, light/dark theme, "Export chats (JSON)"
+- Rename or delete a chat with the rename and delete buttons next to it in the sidebar.
+- **Settings & privacy** (in the menu at the top right) has: a creativity slider, light/dark theme, "Export chats (JSON)"
   and "Delete all chat history".
 - Keyboard shortcut: Ctrl+Shift+O (Cmd+Shift+O on Mac) starts a new chat.
 
 ## Accounts and sync (optional)
-- Tap the **👤 icon at the top right**, then **Sign in to sync chats**. There's no email, name or phone number.
+- Tap the **icon at the top right**, then **Sign in to sync chats**. There's no email, name or phone number.
   Your passphrase *is* your account.
 - **Create account**: PortAI generates a strong passphrase like XXXX-XXXX-XXXX-XXXX-XXXX,
   or you can choose your own (at least 12 characters). Save it somewhere safe.
@@ -165,19 +165,19 @@ each step.
   account screen.
 
 ## Parental controls
-- Open the **👤 menu at the top right → 🛡️ Parental controls**, choose the options and create a
+- Open the **menu at the top right → Parental controls**, choose the options and create a
   parent PIN (4–8 digits). The PIN is needed to change or turn off parental controls.
 - **Kid-safe answers** are always on with parental controls: age-appropriate replies, no adult,
   violent or scary content, no asking for personal details, homework help that explains rather
   than just giving answers, and gentle help (plus a helpline) if a child seems upset or unsafe.
-- Optional: block creating images (🍎 Neon Apple, blocked by default), block photos from the web,
-  block web search, and **keep chat history** (no 👻 Ghost mode and no deleting chats, on by default)
+- Optional: block creating images (Neon Apple, blocked by default), block photos from the web,
+  block web search, and **keep chat history** (no Ghost mode and no deleting chats, on by default)
   so parents can see what was asked.
 - When images or photos are allowed, unsuitable requests are refused and web photos only come from
   a source that filters mature content.
 - The settings are saved on that device only (clearing the browser's data removes them), and the
   PIN is stored only as a scrambled hash. The top bar menu shows a dot and the sidebar shows
-  "🛡️ Parental controls on" while they're active.
+  "Parental controls on" while they're active.
 - Forgot the PIN? Clearing PortAI's site data in the browser resets it (this also removes chats
   saved on that device, unless they're synced to an account).
 
@@ -189,7 +189,7 @@ each step.
 - **Computer (Chrome / Edge)**: click the install icon in the address bar.
 
 ## OpenEnd API (PortAI's developer API) and using your own key
-Open the 👤 menu (top right) and choose **🔑 API**. There are two tabs:
+Open the menu (top right) and choose **API**. There are two tabs:
 - **OpenEnd API** (for developers): tap **Create an API key** to get a free key (it starts with
   `pai_`). The API works like OpenAI's: base URL `https://portai.multiportllc.com/v1`, endpoints
   `POST /v1/chat/completions` (with `"stream": true` for streaming) and `GET /v1/models`. Model
@@ -202,7 +202,7 @@ Open the 👤 menu (top right) and choose **🔑 API**. There are two tabs:
 - **Use your own key**: chat in PortAI using your own AI account at OpenAI, Anthropic (Claude),
   Google Gemini, Groq, Mistral, OpenRouter, DeepSeek or xAI (Grok). Pick the provider, paste your
   API key, choose a model, tick **Use my own key for chats** and tap **Save**. The model button
-  then shows "🔑 Your key". The key stays in your browser; PortAI's server passes it to that
+  then shows "Your key". The key stays in your browser; PortAI's server passes it to that
   provider for each message without storing or logging it, and the provider bills your account.
   Web search, Multiport knowledge and images still work. Pick any PortAI model from the model
   button to switch back to PortAI's free models.
@@ -263,7 +263,7 @@ passphrase and tap **Allow**. You do this once, not for every search.
   instead). At most it sees the city of the Cloudflare data center that handled the visit, which is
   usually near you but never your exact location. It only counts visits: never your chats or anything you type.
   On a first visit a small bar lets you accept analytics or tap "Manage cookies" to turn it
-  off; change it any time with **👤 menu → 📊 Privacy choices**. The choice is saved
+  off; change it any time with **menu → Privacy choices**. The choice is saved
   only in your browser.
 - PortAI's server doesn't log or store your messages. It relays them to the model and
   streams the answer back.
@@ -273,7 +273,7 @@ passphrase and tap **Allow**. You do this once, not for every search.
   used to count messages for rate limits and is deleted after its one-minute or one-day window.
 - The Inter and Space Grotesk fonts and all code are served from PortAI itself, so no outside service sees
   your visit.
-- One exception: opening the 👤 account menu loads AlternativeTo's "PortAI | AlternativeTo" badge
+- One exception: opening the account menu loads AlternativeTo's "PortAI | AlternativeTo" badge
   image from alternativeto.net (without saying which page you came from). Visitors who never open
   the menu never contact AlternativeTo.
 - PortAI is open source under the Mozilla Public License 2.0 (MPL-2.0).
