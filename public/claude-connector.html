@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Connect Claude to PortAI to search your PortAI chat history. Setup, tools, privacy and disconnecting.">
+  <title>PortAI connector for Claude</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="connect-page">
+  <main class="connect-card doc-card">
+    <img src="/icon.svg" alt="" width="56" height="56" class="welcome-logo">
+    <h1>PortAI connector for Claude</h1>
+    <p>Let Claude search your <a href="/">PortAI</a> chat history, so you can ask things like <em>"What did PortAI tell me about my Kyoto trip?"</em> or <em>"Find the Python function I wrote in PortAI last week."</em> The connector is free and read-only.</p>
+
+    <h2>Before you start</h2>
+    <ul>
+      <li>A free <strong>PortAI account</strong> (👤 menu → Sign in or create an account). Only chats saved while signed in can be searched, not 👻 Ghost chats or chats kept only on one device.</li>
+      <li>Your PortAI <strong>passphrase</strong>.</li>
+    </ul>
+
+    <h2>Set up</h2>
+    <ol>
+      <li>In Claude, open <strong>Settings → Connectors</strong> and add <strong>PortAI</strong> (or add a custom connector with the URL <code>https://portai.multiportllc.com/mcp</code>).</li>
+      <li>Click <strong>Connect</strong>. A PortAI page opens.</li>
+      <li>Enter your PortAI passphrase and click <strong>Allow</strong>. You're sent back to Claude. You only do this once.</li>
+    </ol>
+
+    <h2>Tools</h2>
+    <ul>
+      <li><strong>search_chats</strong>: finds the chats that best match your keywords and shows short excerpts.</li>
+      <li><strong>get_chat</strong>: reads one whole conversation.</li>
+      <li><strong>list_recent_chats</strong>: lists your newest conversations.</li>
+    </ul>
+    <p>All tools are read-only: Claude can't create, change or delete chats. The newest 300 chats are searched.</p>
+
+    <h2>Privacy</h2>
+    <p>PortAI chats are end-to-end encrypted. When you click Allow, your browser unlocks your chat key and PortAI stores it only encrypted with Claude's access token, so the database alone can't read any chat. While you're connected, PortAI decrypts chats only to answer a search, in memory, for that one request, and sends the results to Claude. Nothing is stored in plain text and nothing is used for advertising or training. Your passphrase is never sent to Claude or PortAI. See the <a href="https://multiportllc.com/privacy">Privacy Policy</a>.</p>
+
+    <h2>Disconnect</h2>
+    <p>Remove the connector in Claude, or open <a href="/connect">portai.multiportllc.com/connect</a>, enter your passphrase and click <strong>Disconnect all apps</strong>. Deleting your PortAI account also disconnects every app.</p>
+
+    <h2>Help</h2>
+    <p>Questions or problems: <a href="https://support.multiportllc.com">support.multiportllc.com</a> or <a href="mailto:support@multiportllc.com">support@multiportllc.com</a>.</p>
+  </main>
+</body>
+</html>
