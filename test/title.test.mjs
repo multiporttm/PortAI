@@ -6,6 +6,8 @@ import { cleanTitle, makeTitle } from '../lib/portai-core.mjs';
 test('cleanTitle strips quotes, labels, emojis and full stops', () => {
   assert.equal(cleanTitle('Title: "Kyoto trip plan." 🗾'), 'Kyoto trip plan');
   assert.equal(cleanTitle('**Python prime checker**\nextra'), 'Python prime checker');
+  assert.equal(cleanTitle('checking prime number'), 'Checking prime number');
+  assert.equal(cleanTitle('iPhone charging issue'), 'iPhone charging issue');
   assert.equal(cleanTitle(''), null);
   assert.equal(cleanTitle('x'.repeat(80)), null);
 });
