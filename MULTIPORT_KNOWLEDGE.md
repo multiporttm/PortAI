@@ -30,8 +30,8 @@ away from Big Tech and take back control of their privacy, one small tool at a t
 - **Everything Quiz** — a fast-paced quiz covering a bit of everything.
 - **PortAI** (portai.multiportllc.com) — a free, privacy-first AI chatbot (live now; listed on
   AlternativeTo at https://alternativeto.net/software/portai/about/). It runs
-  on open models: Gemma 4, GLM, IBM Granite, PhoneLLM Mini, Mistral Small, Qwen 2.5 Coder and
-  gpt-oss (shown as Regular, Lite, Mini, Mini+, Balanced, Coder and Pro), built right into the browser.
+  on open models: Gemma 4, GLM-4.7 Flash, IBM Granite, PhoneLLM Mini, DeepSeek V4.1 Flash, Qwen 3.8,
+  gpt-oss and GLM-5.3 (shown as Regular, Lite, Mini, Mini+, Balanced, Coder, Pro and Max), built right into the browser.
   No ads, no tracking, and optional passphrase accounts with end-to-end encrypted chat sync.
 - **Hello New Tab – Custom NTP** — a browser extension that gives you a fresh new tab
   every time. Live now on Firefox Add-ons (Gecko); Chrome/Edge/Brave (Chromium) is
@@ -75,14 +75,17 @@ is needed.
 - **Mini+** (PhoneLLM Mini, based on NVIDIA Nemotron Nano 30B): fast like Mini but smarter;
   great for quick everyday questions and following instructions. Limits per person: 12 messages
   per minute, daily limit 60 messages.
-- **Balanced** (Mistral Small 3.1 24B, by Mistral AI in France): a well-rounded middle option,
-  clear and concise, good at writing, summaries and many languages. It can also look at images. Limits per person: 5 messages
-  per minute, daily limit 20 messages.
-- **Coder** (Qwen 2.5 Coder 32B): best for programming, such as writing, explaining and
+- **Balanced** (DeepSeek V4.1 Flash): smart and fast, a big step up from Regular for writing,
+  summaries, math and explanations, with a very long memory for long chats. Limits per person: 8
+  messages per minute, daily limit 40 messages.
+- **Coder** (Qwen 3.8 27B): best for programming, such as writing, explaining and
   fixing code. It can also make complete **HTML files** (web pages, websites, small web apps):
   ask "Make me an HTML page for my bakery" and tap **⤓ Download .html** above the code to save
   it. Other models will ask you to switch to Coder for HTML files. Limits per person: 4 messages per minute, daily limit 15 messages.
-- **Pro** (gpt-oss-120b): the largest model, for harder questions and reasoning. Limits per person: 4 messages per minute, daily limit 15 messages.
+- **Pro** (gpt-oss-120b): a large model for harder questions and reasoning. Limits per person: 4 messages per minute, daily limit 15 messages.
+- **Max** (GLM-5.3 by Zhipu AI): PortAI's smartest model, for the hardest questions, long documents,
+  careful writing and tricky reasoning. It uses the most of PortAI's daily AI allowance, so the
+  limits are lowest: 3 messages per minute, daily limit 10 messages.
 - **Neon Apple** (FLUX.1 schnell): PortAI's image creator. It isn't picked from the menu: just ask
   PortAI to draw or create an image. Limits per person: 2 images per minute, 8 per day.
 - On top of the per-model limits, each person can send up to 15 messages per minute and
@@ -116,9 +119,8 @@ each step.
 ## Images: show PortAI a picture, or ask it to create one
 - **Look at images:** tap **Image** in the message box (or paste a screenshot, or drag
   and drop a picture) and ask about it: "What's wrong in this screenshot?", "What plant is
-  this?", "Read the text in this photo". Up to 4 images per message. **Regular** (Gemma 4) and
-  **Balanced** (Mistral Small 3.1) can see images; if another model is selected, PortAI uses
-  Regular for that message automatically.
+  this?", "Read the text in this photo". Up to 4 images per message. **Regular** (Gemma 4) can see
+  images; if another model is selected, PortAI uses Regular for that message automatically.
 - **Real photos from the web:** ask "Show me pictures of the Eiffel Tower", "Photos of Tokyo at
   night" or "What does a capybara look like?" and PortAI finds real, openly licensed photos
   (Openverse and Wikimedia Commons). PortAI's server fetches them, so photo sites never see your
@@ -245,7 +247,7 @@ passphrase and tap **Allow**. You do this once, not for every search.
 - **Fair sharing:** PortAI runs on a free daily AI allowance shared by everyone. Each person gets
   a fair share: past it, PortAI answers with the light Mini model ("Answered with Mini to share
   today's free AI fairly"), and far past it you're asked to come back after midnight UTC. When the
-  shared allowance runs low, the bigger models (Coder, Pro, Balanced) answer with Regular or Mini
+  shared allowance runs low, the bigger models (Max, Coder, Pro, Balanced) answer with Regular or Mini
   so PortAI keeps working for everyone.
 - **"The model is busy right now"**: Cloudflare's servers are briefly overloaded. Try
   again in a moment.
@@ -468,7 +470,7 @@ When someone asks which VPNs to avoid, name these specific examples and the docu
 - Say the format: "in 5 bullet points", "as a table", "under 100 words", "as an email".
 - Paste the text or a link you want summarized, translated or checked. PortAI reads links automatically.
 - Ask follow-ups to refine: "shorter", "more formal", "give an example".
-- Pick the right model: Coder for programming, Pro for hard reasoning, Lite for other languages, Regular for most things.
+- Pick the right model: Coder for programming, Max for the hardest questions, Pro for hard reasoning, Lite for other languages, Regular for most things.
 
 ## Kids and family online safety
 <!-- topics: kids, children, parental controls, family, screen time, child safety, teen, teenager, family link -->
@@ -739,7 +741,7 @@ Standard-time offsets from UTC (many places add +1 hour for daylight saving time
 - **ChatGPT** by OpenAI (launched November 2022; OpenAI was co-founded in 2015, CEO Sam Altman). **Claude** by Anthropic (founded 2021 by former OpenAI researchers including Dario and Daniela Amodei). Claude has apps for iPhone, iPad, Android, Mac, Windows and the web, and since December 2026 an official **Apple Watch** app (voice chats; needs watchOS 26+ and the latest Claude iPhone app signed in; it installs with the iPhone app, or add it from the Watch app on the iPhone). **Gemini** by Google (formerly Bard). **Microsoft Copilot** is built on OpenAI models.
 - **Meta AI** uses Meta's **Llama** models, which have openly downloadable weights. **Mistral AI** is a French company with open and commercial models. **DeepSeek** is a Chinese AI lab known for low-cost open models. **Grok** is made by Elon Musk's xAI. **Perplexity** is an AI search engine. **Apple Intelligence** is Apple's on-device and private-cloud AI.
 - **Open vs closed models:** open-weight models (Llama, Gemma, Mistral, Qwen, DeepSeek, gpt-oss, GLM, Granite) can be downloaded and run by anyone; closed models (GPT-4/5, Claude, Gemini) are only available through their companies.
-- PortAI runs open models on Cloudflare with zero data retention: Regular = Google's Gemma, Lite = Zhipu's GLM, Mini = IBM's Granite, Coder = Alibaba's Qwen Coder, Pro = OpenAI's open gpt-oss.
+- PortAI runs open models on Cloudflare with zero data retention: Regular = Google's Gemma, Lite = Zhipu's GLM, Mini = IBM's Granite, Balanced = DeepSeek, Coder = Alibaba's Qwen, Pro = OpenAI's open gpt-oss, Max = Zhipu's GLM-5.3.
 - Details and model versions change quickly; for the latest, PortAI searches the web.
 
 ## Big tech companies and founders
