@@ -67,5 +67,6 @@ PORTAI_API_BASE = "https://api.publicai.co/v1"
 PORTAI_RATE_LIMIT = "15"    # messages per minute across all models
 PORTAI_DAILY_LIMIT = "100"  # messages per day across all models (resets at midnight UTC)
 PORTAI_IMAGE_LIMITS = "2/8"  # Neon Apple images per person: per minute / per day
-PORTAI_PERSON_NEURONS = "800"  # fair share of the ~10,000 free neurons a day (8%); see lib/portai-budget.mjs
+PORTAI_DAILY_NEURONS = "22000"  # 10,000 free + 12,000 paid a day (at most ~$4.10/month extra, under a $10/month total)
+PORTAI_PERSON_NEURONS = "1600"  # fair share per person (about 7%); see lib/portai-budget.mjs
 PORTAI_MAX_TOKENS = "1200"  # longest reply (Coder may use 2048 for whole HTML files)
