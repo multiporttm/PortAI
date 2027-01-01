@@ -107,6 +107,16 @@ async function enterApp() {
   $('#app').hidden = false;
   renderChatList();
   newChat();
+  sendLinkedQuestion();
+}
+
+// A question handed over by a link (OpenSearch's "Continue in PortAI"): /#q=…
+// It sits in the fragment, so the address never carries it to the server.
+function sendLinkedQuestion() {
+  if (!location.hash.startsWith('#q=')) return;
+  const text = (new URLSearchParams(location.hash.slice(1)).get('q') || '').trim().slice(0, 500);
+  history.replaceState(null, '', location.pathname + location.search); // a reload won't send it again
+  if (text) send(text);
 }
 
 function lockApp() {
