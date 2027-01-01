@@ -549,3 +549,4 @@ a.menu-item { text-decoration: none; display: block; }
 .doc-card ul, .doc-card ol { padding-left: 22px; }
 
 .wordmark { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+.imported-note { align-self: center; font-size: 13px; color: var(--muted, #6b6b80); border: 1px solid var(--border, #e4e2f0); border-radius: 999px; padding: 4px 12px; margin: 4px auto 8px; }

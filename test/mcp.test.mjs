@@ -78,3 +78,45 @@ test('MCP search ranks chats that mention every word', () => {
   assert.equal(r[0].id, '2');
   assert.equal(searchChats(chats, 'the of').length, 0);
 });
+
+test('MCP: save_chat only when the person allowed saving; saved chats decrypt in PortAI', async () => {
+  const env = { DB: createD1() };
+  const keys = await deriveForConnector('B3WN-7KQD-2XPA-H9TS-5VME');
+  const authHash = Buffer.from(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(keys.auth))).toString('hex');
+  await env.DB.prepare('INSERT INTO accounts (id, auth_hash, created_at) VALUES (?, ?, ?)').bind(keys.id, authHash, 1).run();
+  const reg = await (await register(post('/oauth/register', { client_name: 'Claude', redirect_uris: ['https://claude.ai/api/mcp/auth_callback'] }), env)).json();
+  const connect = async (write) => {
+    const verifier = b64u(crypto.getRandomValues(new Uint8Array(32)));
+    const challenge = b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
+    const base = { client_id: reg.client_id, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: challenge, code_challenge_method: 'S256' };
+    const { redirect } = await (await approve(post('/oauth/approve', { ...base, ...keys, write }), env)).json();
+    const form = new URLSearchParams({ grant_type: 'authorization_code', code: new URL(redirect).searchParams.get('code'), code_verifier: verifier, client_id: reg.client_id });
+    return (await token(new Request(O + '/oauth/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: form.toString() }), env)).json();
+  };
+  const call = async (tok, body) => (await handleMcp(post('/mcp', { jsonrpc: '2.0', ...body }, { authorization: `Bearer ${tok.access_token}` }), env)).json();
+  const convo = { title: 'Sourdough tips', messages: [{ role: 'user', content: 'How do I feed a sourdough starter?' }, { role: 'assistant', content: 'Feed it equal parts flour and water daily.' }] };
+
+  const readOnly = await connect(false);
+  assert.equal(readOnly.scope, 'chats:read');
+  assert.ok(!(await call(readOnly, { id: 1, method: 'tools/list' })).result.tools.some((t) => t.name === 'save_chat'));
+  assert.equal((await call(readOnly, { id: 2, method: 'tools/call', params: { name: 'save_chat', arguments: convo } })).result.isError, true);
+
+  const writer = await connect(true);
+  assert.equal(writer.scope, 'chats:read chats:write');
+  const saveTool = (await call(writer, { id: 3, method: 'tools/list' })).result.tools.find((t) => t.name === 'save_chat');
+  assert.equal(saveTool.annotations.readOnlyHint, false);
+  const saved = await call(writer, { id: 4, method: 'tools/call', params: { name: 'save_chat', arguments: convo } });
+  assert.match(saved.result.content[0].text, /Saved to PortAI as "Sourdough tips"/);
+  const found = await call(writer, { id: 5, method: 'tools/call', params: { name: 'search_chats', arguments: { query: 'sourdough starter' } } });
+  assert.match(found.result.content[0].text, /Sourdough tips/);
+
+  // The browser can decrypt it with the same chat key.
+  const row = await env.DB.prepare('SELECT id, data FROM chats WHERE account_id = ?').bind(keys.id).first();
+  assert.match(row.id, /^[a-f0-9]{24}$/);
+  const bytes = Buffer.from(row.data, 'base64');
+  const key = await crypto.subtle.importKey('raw', Buffer.from(keys.key, 'base64url'), 'AES-GCM', false, ['decrypt']);
+  const chat = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.subarray(0, 12) }, key, bytes.subarray(12))));
+  assert.equal(chat.importedFrom, 'Claude');
+  assert.equal(chat.messages.length, 2);
+  assert.equal((await call(writer, { id: 6, method: 'tools/call', params: { name: 'save_chat', arguments: { title: 'x', messages: [] } } })).result.isError, true);
+});
