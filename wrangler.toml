@@ -24,12 +24,12 @@ database_id = "09b2911a-bcea-4995-aaa9-4f28d00b18a9"
 [vars]
 # FREE + PRIVATE: open models hosted by Cloudflare Workers AI on the free plan,
 # with zero data retention. No API key needed. The first model is the default.
-PORTAI_MODELS = "@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/ibm-granite/granite-4.0-h-micro,@cf/daily-co/phonellm-mini-alpha-2,@cf/mistralai/mistral-small-3.1-24b-instruct,@cf/qwen/qwen2.5-coder-32b-instruct,@cf/openai/gpt-oss-120b"
+PORTAI_MODELS = "@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/ibm-granite/granite-4.0-h-micro,@cf/daily-co/phonellm-mini-alpha-2,@cf/deepseek-ai/deepseek-v4.1-flash-1214,@cf/qwen/qwen3.8-27b,@cf/openai/gpt-oss-120b,@cf/zai-org/glm-5.3"
 # Same order as PORTAI_MODELS: alias shown in the menu, real model name shown under it,
 # and each model's per-person limit as "messages per minute/messages per day".
-PORTAI_MODEL_LABELS = "Regular,Lite,Mini,Mini+,Balanced,Coder,Pro"
-PORTAI_MODEL_BASES = "Gemma 4 26B,GLM-4.7 Flash,IBM Granite 4.0 Micro,PhoneLLM Mini (Nemotron Nano),Mistral Small 3.1 24B,Qwen 2.5 Coder 32B,gpt-oss-120b"
-PORTAI_MODEL_LIMITS = "12/60,12/60,20/100,12/60,5/20,4/15,4/15"
+PORTAI_MODEL_LABELS = "Regular,Lite,Mini,Mini+,Balanced,Coder,Pro,Max"
+PORTAI_MODEL_BASES = "Gemma 4 26B,GLM-4.7 Flash,IBM Granite 4.0 Micro,PhoneLLM Mini (Nemotron Nano),DeepSeek V4.1 Flash,Qwen 3.8 27B,gpt-oss-120b,GLM-5.3"
+PORTAI_MODEL_LIMITS = "12/60,12/60,20/100,12/60,8/40,5/20,4/15,3/10"
 # If a model hasn't started answering after 5 s (busy/queued at Cloudflare), a backup
 # model is started too and whichever answers first is used. First match that isn't the
 # chosen model is the backup.
@@ -56,11 +56,11 @@ PORTAI_UMAMI_URL = "https://analytics.multiportllc.com"
 
 # Apertus (Swiss open model) - switch back when Cloudflare gives your account
 # access (it currently returns error 5018):
-#   PORTAI_MODELS = "@cf/swiss-ai/apertus-v1.5-8b"
+#   PORTAI_MODELS = "@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/ibm-granite/granite-4.0-h-micro,@cf/daily-co/phonellm-mini-alpha-2,@cf/deepseek-ai/deepseek-v4.1-flash-1214,@cf/qwen/qwen3.8-27b,@cf/openai/gpt-oss-120b,@cf/zai-org/glm-5.3"
 #   PORTAI_MODEL_LABELS = "Apertus 8B"
 #
 # Apertus via Public AI (paid after $2 free credit; needs PORTAI_API_KEY secret):
-#   PORTAI_MODELS = "swiss-ai/apertus-v1.5-8b,swiss-ai/apertus-v1.5-70b"
+#   PORTAI_MODELS = "@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash,@cf/ibm-granite/granite-4.0-h-micro,@cf/daily-co/phonellm-mini-alpha-2,@cf/deepseek-ai/deepseek-v4.1-flash-1214,@cf/qwen/qwen3.8-27b,@cf/openai/gpt-oss-120b,@cf/zai-org/glm-5.3"
 PORTAI_API_BASE = "https://api.publicai.co/v1"
 
 # Per-person limits (counted in D1, shared by all Cloudflare servers; IPs stored only as hashes).
