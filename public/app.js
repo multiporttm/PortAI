@@ -96,6 +96,7 @@ async function enterApp() {
   }
   try {
     state.chats = await state.store.loadChats();
+    setTimeout(retitleOld, 2000);
   } catch (e) {
     toast(`Couldn't load your chats: ${e.message}`);
     state.chats = [];
@@ -320,6 +321,35 @@ async function saveToStore(chat) {
   updateSyncStatus();
 }
 
+// Older chats were titled with their first message: give them a short summarized title, a few at a time.
+const firstMessageTitle = (chat) => {
+  const first = chat.messages?.find((m) => m.role === 'user' && m.content?.trim());
+  return first ? first.content.replace(/\s+/g, ' ').slice(0, 60) : null;
+};
+async function retitleOld() {
+  if (state.retitling) return;
+  state.retitling = true;
+  try {
+    const todo = state.chats.filter((c) => !c.ghost && !c.titled && (c.titleAuto || (firstMessageTitle(c) && c.title === firstMessageTitle(c)))).slice(0, 30);
+    for (const chat of todo) {
+      if (chat === state.current && state.streaming) continue;
+      const text = chat.messages.find((m) => m.role === 'user' && m.content?.trim())?.content;
+      if (!text) continue;
+      const res = await fetch('/api/title', { method: 'POST', credentials: 'same-origin', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }).catch(() => null);
+      if (!res || res.status === 429 || res.status === 503) break;
+      const { title } = await res.json().catch(() => ({}));
+      if (!title || !state.chats.includes(chat)) continue;
+      chat.title = String(title).slice(0, 60);
+      chat.titled = true;
+      delete chat.titleAuto;
+      await saveToStore(chat); // keeps its place in the list (no new date)
+      renderChatList();
+    }
+  } finally {
+    state.retitling = false;
+  }
+}
+
 async function retryUnsynced() {
   if (state.store === vault || !state.unsynced.size) return;
   for (const id of [...state.unsynced]) {
@@ -395,7 +425,7 @@ function renderChatList() {
     const ren = document.createElement('button');
     ren.className = 'icon-btn small';
     ren.setAttribute('aria-label', 'Rename');
-    ren.textContent = '✎';
+    ren.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     ren.addEventListener('click', () => renameChat(chat.id));
     const del = document.createElement('button');
     del.className = 'icon-btn small';
@@ -1314,6 +1344,7 @@ async function startSession(session, remember) {
   updateAccountUi();
   renderChatList();
   newChat();
+  setTimeout(retitleOld, 2000);
 }
 
 $('#signin-form').addEventListener('submit', async (e) => {
