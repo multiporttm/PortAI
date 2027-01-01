@@ -143,7 +143,7 @@ each step.
   not stored on Multiport's servers unless you choose to sync them with an account.
 - **Ghost mode** (the Ghost button at the top right): chats in Ghost mode are never saved anywhere, not even
   encrypted, and disappear when you leave them.
-- Rename or delete a chat with the rename and delete buttons next to it in the sidebar.
+- Rename or delete a chat with the pencil and trash-can buttons next to it in the sidebar.
 - **Settings & privacy** (in the menu at the top right) has: a creativity slider, light/dark theme, "Export chats (JSON)"
   and "Delete all chat history".
 - Keyboard shortcut: Ctrl+Shift+O (Cmd+Shift+O on Mac) starts a new chat.

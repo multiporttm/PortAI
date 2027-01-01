@@ -19,3 +19,13 @@ test('makeTitle uses a small model and falls back to null', async () => {
   assert.equal(await makeTitle({ run: async () => { throw new Error('x'); } }, cfg, 'hi there'), null);
   assert.equal(await makeTitle(ai, cfg, '   '), null);
 });
+
+test('POST /api/title returns a summarized title', async () => {
+  const { handleTitle } = await import('../lib/portai-core.mjs');
+  const env = { AI: { run: async () => ({ response: 'Kyoto trip plan' }) }, PORTAI_MODELS: '@cf/ibm-granite/granite-4.0-h-micro' };
+  const req = (body) => new Request('https://x/api/title', { method: 'POST', body: JSON.stringify(body) });
+  const ok = await handleTitle(req({ text: 'plan 3 days in kyoto' }), env);
+  assert.equal(ok.status, 200);
+  assert.deepEqual(await ok.json(), { title: 'Kyoto trip plan' });
+  assert.equal((await handleTitle(req({}), env)).status, 400);
+});
