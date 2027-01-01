@@ -381,7 +381,7 @@ async function renameChat(id) {
   const chat = state.chats.find((c) => c.id === id);
   if (!chat) return;
   const title = prompt('Rename conversation', chat.title);
-  if (title && title.trim()) { chat.title = title.trim().slice(0, 120); delete chat.titleAuto; await persist(chat); }
+  if (title && title.trim()) { chat.title = title.trim().slice(0, 120); delete chat.titleAuto; chat.titled = true; await persist(chat); }
 }
 
 function groupLabel(ts) {
