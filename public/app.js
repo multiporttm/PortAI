@@ -456,6 +456,12 @@ function renderMessages() {
   box.querySelectorAll('.msg').forEach((n) => n.remove());
   const msgs = state.current?.messages || [];
   $('#welcome').hidden = msgs.length > 0;
+  if (state.current?.importedFrom) {
+    const note = document.createElement('div');
+    note.className = 'msg imported-note';
+    note.textContent = `Saved from ${state.current.importedFrom}. The replies in this chat were written by ${state.current.importedFrom}, not PortAI.`;
+    box.append(note);
+  }
   for (const m of msgs) box.append(messageNode(m));
   scrollToBottom(true);
 }

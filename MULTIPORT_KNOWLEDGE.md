@@ -213,8 +213,13 @@ support MCP connectors) can search your PortAI chat history when you ask, for ex
 PortAI tell me about my Kyoto trip?". In Claude: **Settings → Connectors → Add custom connector**,
 paste `https://portai.multiportllc.com/mcp`, then tap **Connect**. A PortAI page opens: enter your
 passphrase and tap **Allow**. You do this once, not for every search.
-- Claude can only **search and read** chats (tools: search_chats, get_chat, list_recent_chats). It
+- Claude can **search and read** chats (tools: search_chats, get_chat, list_recent_chats). It
   can't change or delete anything and never sees your passphrase.
+- **Save Claude chats to PortAI (optional):** on the Allow page, tick **"Also let Claude save
+  conversations to your PortAI account"**. Then say "save this chat to PortAI" in Claude, and Claude
+  sends that conversation to PortAI (tool: save_chat). It shows up in your PortAI chat list, encrypted,
+  marked "Saved from Claude". PortAI can't read your Claude chats on its own: only the chats you ask
+  Claude to save. Already connected without it? Disconnect PortAI in Claude, connect again and tick it.
 - Only chats synced to a PortAI account can be searched, not Ghost chats or chats kept only on one
   device. The newest 300 chats are searched.
 - Privacy: your browser unlocks the chat key when you tap Allow, and PortAI keeps it only encrypted

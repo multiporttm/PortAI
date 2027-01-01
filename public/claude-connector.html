@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Connect Claude to PortAI to search your PortAI chat history. Setup, tools, privacy and disconnecting.">
+  <meta name="description" content="Connect Claude to PortAI to search your PortAI chat history, and optionally save Claude chats to PortAI. Setup, tools, privacy and disconnecting.">
   <title>PortAI connector for Claude</title>
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -15,7 +15,7 @@
   <main class="connect-card doc-card">
     <img src="/icon.svg" alt="" width="56" height="56" class="welcome-logo">
     <h1>PortAI connector for Claude</h1>
-    <p>Let Claude search your <a href="/">PortAI</a> chat history, so you can ask things like <em>"What did PortAI tell me about my Kyoto trip?"</em> or <em>"Find the Python function I wrote in PortAI last week."</em> The connector is free and read-only.</p>
+    <p>Let Claude search your <a href="/">PortAI</a> chat history, so you can ask things like <em>"What did PortAI tell me about my Kyoto trip?"</em> or <em>"Find the Python function I wrote in PortAI last week."</em> The connector is free. Searching is read-only, and you can optionally let Claude save chats to PortAI.</p>
 
     <h2>Before you start</h2>
     <ul>
@@ -36,10 +36,13 @@
       <li><strong>get_chat</strong>: reads one whole conversation.</li>
       <li><strong>list_recent_chats</strong>: lists your newest conversations.</li>
     </ul>
-    <p>All tools are read-only: Claude can't create, change or delete chats. The newest 300 chats are searched.</p>
+    <p>These tools are read-only. The newest 300 chats are searched.</p>
+
+    <h2>Save Claude chats to PortAI (optional)</h2>
+    <p>On the PortAI Allow page, tick <strong>"Also let Claude save conversations to your PortAI account"</strong>. Then, in any Claude chat, say <em>"save this chat to PortAI"</em>. Claude uses the <strong>save_chat</strong> tool to send that conversation to your account, where it appears in your chat list, end-to-end encrypted and marked "Saved from Claude". PortAI never reads your Claude chats by itself: only the ones you ask Claude to save. Claude can't change or delete your existing PortAI chats. If you connected without ticking it, disconnect PortAI in Claude and connect again.</p>
 
     <h2>Privacy</h2>
-    <p>PortAI chats are end-to-end encrypted. When you click Allow, your browser unlocks your chat key and PortAI stores it only encrypted with Claude's access token, so the database alone can't read any chat. While you're connected, PortAI decrypts chats only to answer a search, in memory, for that one request, and sends the results to Claude. Nothing is stored in plain text and nothing is used for advertising or training. Your passphrase is never sent to Claude or PortAI. See the <a href="https://multiportllc.com/privacy">Privacy Policy</a>.</p>
+    <p>PortAI chats are end-to-end encrypted. When you click Allow, your browser unlocks your chat key and PortAI stores it only encrypted with Claude's access token, so the database alone can't read any chat. While you're connected, PortAI decrypts chats only to answer a search, in memory, for that one request, and sends the results to Claude. Chats Claude saves for you are encrypted the same way before they are stored. Nothing is stored in plain text and nothing is used for advertising or training. Your passphrase is never sent to Claude or PortAI. See the <a href="https://multiportllc.com/privacy">Privacy Policy</a>.</p>
 
     <h2>Disconnect</h2>
     <p>Remove the connector in Claude, or open <a href="/connect">portai.multiportllc.com/connect</a>, enter your passphrase and click <strong>Disconnect all apps</strong>. Deleting your PortAI account also disconnects every app.</p>

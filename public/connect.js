@@ -26,6 +26,7 @@ async function start() {
     if (!res.ok) return fail(info.error);
     $('#app-name').textContent = info.name;
     $('#app-name-2').textContent = info.name;
+    $('#app-name-3').textContent = info.name;
     $('#redirect-host').textContent = info.redirectHost;
     document.title = `Connect ${info.name} to PortAI`;
     $('#consent').hidden = false;
@@ -40,8 +41,8 @@ $('#approve-form').addEventListener('submit', async (e) => {
   busy(btn, true, 'Unlocking…');
   try {
     const keys = await deriveForConnector($('#pass').value);
-    const { redirect } = await post('/oauth/approve', { ...keys, ...req });
-    btn.textContent = 'Connected ✓';
+    const { redirect } = await post('/oauth/approve', { ...keys, ...req, write: $('#allow-write').checked });
+    btn.textContent = 'Connected';
     location.href = redirect;
   } catch (err) {
     $('#approve-error').textContent = err.message;
